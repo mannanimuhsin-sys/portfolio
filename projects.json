@@ -1,7 +1,7 @@
 {
   "projects": [
     {
-      "id": 9,
+      "id": 13,
       "name": "FESTIVA",
       "heading": "Smart Fest Management Platform",
       "short_description": "വിദ്യാർത്ഥികളുടെ മത്സരങ്ങൾ, ടീമുകൾ, പ്രോഗ്രാമുകൾ, ലൈവ് റിസൾട്ടുകൾ, സ്കോർബോർഡ്, പോസ്റ്ററുകൾ, ചാമ്പ്യൻഷിപ്പ് എന്നിവ നിയന്ത്രിക്കാനും പ്രസിദ്ധീകരിക്കാനുമുള്ള സമ്പൂർണ ഫെസ്റ്റ് മാനേജ്മെന്റ് പ്ലാറ്റ്ഫോം.",
@@ -22,11 +22,11 @@
       "display_order": 1,
       "banner_theme": "indigo",
       "banner_icon": "fa-solid fa-trophy",
-      "created_at": "2026-12-09 14:31:55",
-      "updated_at": "2026-12-09 14:34:54"
+      "created_at": "2026-12-09 14:41:26",
+      "updated_at": "2026-12-09 14:41:26"
     },
     {
-      "id": 10,
+      "id": 14,
       "name": "Madrasa Management System",
       "heading": "Digital Madrasa Administration",
       "short_description": "മദ്രസാ വിദ്യാർത്ഥികളുടെ വിവരങ്ങൾ, ഹാജർ, പരീക്ഷാ ഫലങ്ങൾ, അഡ്മിനിസ്ട്രേഷൻ എന്നിവ ഡിജിറ്റലായി കൈകാര്യം ചെയ്യാനുള്ള സമ്പൂർണ വെബ് ആപ്ലിക്കേഷൻ.",
@@ -47,11 +47,11 @@
       "display_order": 2,
       "banner_theme": "emerald",
       "banner_icon": "fa-solid fa-school-flag",
-      "created_at": "2026-12-09 14:31:55",
-      "updated_at": "2026-12-09 14:31:55"
+      "created_at": "2026-12-09 14:41:26",
+      "updated_at": "2026-12-09 14:41:26"
     },
     {
-      "id": 11,
+      "id": 15,
       "name": "Digital Library Management System",
       "heading": "Smart Book Inventory & Circulation",
       "short_description": "ലൈബ്രറിയിലെ പുസ്തകങ്ങളുടെ സ്റ്റോക്ക്, പുസ്തകം എടുക്കലും തിരികെ നൽകലും, അംഗങ്ങളുടെ രജിസ്ട്രേഷൻ എന്നിവ എളുപ്പത്തിൽ നിയന്ത്രിക്കാനുള്ള ഡിജിറ്റൽ പ്ലാറ്റ്ഫോം.",
@@ -71,11 +71,11 @@
       "display_order": 3,
       "banner_theme": "amber",
       "banner_icon": "fa-solid fa-book-bookmark",
-      "created_at": "2026-12-09 14:31:55",
-      "updated_at": "2026-12-09 14:31:55"
+      "created_at": "2026-12-09 14:41:26",
+      "updated_at": "2026-12-09 14:41:26"
     },
     {
-      "id": 12,
+      "id": 16,
       "name": "മുഹമ്മദ് സഅദി വളാഞ്ചേരി",
       "heading": "Official Website of Muhammad Sa’adi Valanchery",
       "short_description": "ശൈഖുനാ ഉസ്താദ് മുഹമ്മദ് സഅദി വളാഞ്ചേരിയുടെ വ്യക്തിവിവരങ്ങൾ, ജീവചരിത്രം, ഫോട്ടോ ഗാലറി, ദർസ് വിവരങ്ങൾ, ഹിഫ്ളുൽ ഖുർആൻ കോളേജ്, ഇസ്‌ലാമിക ക്ലാസുകൾ എന്നിവ ഒരൊറ്റ ഡിജിറ്റൽ പ്ലാറ്റ്‌ഫോമിൽ ലഭ്യമാക്കുന്നതിനായി രൂപകൽപ്പന ചെയ്ത് വികസിപ്പിച്ച വെബ്സൈറ്റ്. വിവരങ്ങൾ ക്രമീകരിക്കാനും പുതുക്കാനും സഹായിക്കുന്ന അഡ്മിൻ പാനലും ഇതിന്റെ പ്രത്യേകതയാണ്.",
@@ -96,8 +96,31 @@
       "display_order": 4,
       "banner_theme": "emerald",
       "banner_icon": "fa-solid fa-mosque",
-      "created_at": "2026-12-09 14:31:55",
-      "updated_at": "2026-12-09 14:31:55"
+      "created_at": "2026-12-09 14:41:26",
+      "updated_at": "2026-12-09 14:41:26"
+    },
+    {
+      "id": 17,
+      "name": "MASĪRA",
+      "heading": "Organizational Coordination App – SKSSF Chapparappadavu Zone",
+      "short_description": "SKSSF ചപ്പാരപ്പടവ് മേഖലാ കമ്മിറ്റിയുടെ സംഘടനാ പ്രവർത്തനങ്ങൾ ഡിജിറ്റലായി ഏകോപിപ്പിക്കുന്നതിനായി വികസിപ്പിച്ച ആപ്ലിക്കേഷനാണ് MASĪRA. മേഖലയിലെ ശാഖകൾ, ക്ലസ്റ്ററുകൾ, ഭാരവാഹികൾ എന്നിവരെ ഒരു ഏകീകൃത ഡിജിറ്റൽ സംവിധാനത്തിലൂടെ ബന്ധിപ്പിച്ച് ശാഖാ പര്യടന പ്രവർത്തനങ്ങൾ ക്രമബദ്ധമാക്കാനും വിലയിരുത്താനും ലക്ഷ്യമിടുന്നു.",
+      "full_description": "SKSSF ചപ്പാരപ്പടവ് മേഖലാ കമ്മിറ്റിക്കായി പ്രത്യേകം വികസിപ്പിച്ചത്\nശാഖാ പര്യടന പ്രവർത്തനങ്ങളുടെ ഡിജിറ്റൽ ഏകോപനം\nശാഖകളുടെ പ്രവർത്തന വിലയിരുത്തലും റിപ്പോർട്ടിംഗും\nശാഖകൾ, ക്ലസ്റ്ററുകൾ, ഭാരവാഹികൾ എന്നിവരുടെ ഏകീകൃത ശൃംഖല\nസംഘടനാ സംവിധാനം ശക്തിപ്പെടുത്തുന്ന മാനേജ്മെന്റ് പ്ലാറ്റ്ഫോം",
+      "logo_url": "assets/masira-icon.jpg",
+      "cover_image": "",
+      "category": "Organizational App",
+      "technologies": [
+        "Organizational Management App",
+        "SKSSF Chapparappadavu Zone"
+      ],
+      "live_url": "",
+      "github_url": "",
+      "status": "published",
+      "is_featured": true,
+      "display_order": 5,
+      "banner_theme": "blue",
+      "banner_icon": "fa-solid fa-landmark",
+      "created_at": "2026-12-09 14:41:26",
+      "updated_at": "2026-12-09 14:41:26"
     }
   ]
 }

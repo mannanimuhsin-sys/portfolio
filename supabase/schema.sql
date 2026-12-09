@@ -76,6 +76,16 @@ SELECT * FROM (
         '["Official Website","Admin Panel","Mobile Responsive","Vercel"]'::jsonb,
         'https://muhammed-sa-adi-lqpc.vercel.app', '', 'published', TRUE, 4,
         'emerald', 'fa-solid fa-mosque'
+    ),
+    (
+        'MASĪRA',
+        'Organizational Coordination App – SKSSF Chapparappadavu Zone',
+        'SKSSF ചപ്പാരപ്പടവ് മേഖലാ കമ്മിറ്റിയുടെ സംഘടനാ പ്രവർത്തനങ്ങൾ ഡിജിറ്റലായി ഏകോപിപ്പിക്കുന്നതിനായി വികസിപ്പിച്ച ആപ്ലിക്കേഷനാണ് MASĪRA. മേഖലയിലെ ശാഖകൾ, ക്ലസ്റ്ററുകൾ, ഭാരവാഹികൾ എന്നിവരെ ഒരു ഏകീകൃത ഡിജിറ്റൽ സംവിധാനത്തിലൂടെ ബന്ധിപ്പിച്ച് ശാഖാ പര്യടന പ്രവർത്തനങ്ങൾ ക്രമബദ്ധമാക്കാനും വിലയിരുത്താനും ലക്ഷ്യമിടുന്നു.',
+        E'SKSSF ചപ്പാരപ്പടവ് മേഖലാ കമ്മിറ്റിക്കായി പ്രത്യേകം വികസിപ്പിച്ചത്\nശാഖാ പര്യടന പ്രവർത്തനങ്ങളുടെ ഡിജിറ്റൽ ഏകോപനം\nശാഖകളുടെ പ്രവർത്തന വിലയിരുത്തലും റിപ്പോർട്ടിംഗും\nശാഖകൾ, ക്ലസ്റ്ററുകൾ, ഭാരവാഹികൾ എന്നിവരുടെ ഏകീകൃത ശൃംഖല\nസംഘടനാ സംവിധാനം ശക്തിപ്പെടുത്തുന്ന മാനേജ്മെന്റ് പ്ലാറ്റ്ഫോം',
+        'assets/masira-icon.jpg', '', 'Organizational App',
+        '["Organizational Management App","SKSSF Chapparappadavu Zone"]'::jsonb,
+        '', '', 'published', TRUE, 5,
+        'blue', 'fa-solid fa-landmark'
     )
 ) AS seed_data(
     name, heading, short_description, full_description,
@@ -131,6 +141,26 @@ SELECT
     'emerald', 'fa-solid fa-mosque'
 WHERE NOT EXISTS (
     SELECT 1 FROM public.portfolio_projects WHERE live_url = 'https://muhammed-sa-adi-lqpc.vercel.app'
+);
+
+-- Ensure MASĪRA exists if table was already seeded
+INSERT INTO public.portfolio_projects (
+    name, heading, short_description, full_description,
+    logo_url, cover_image, category, technologies,
+    live_url, github_url, status, is_featured, display_order,
+    banner_theme, banner_icon
+)
+SELECT
+    'MASĪRA',
+    'Organizational Coordination App – SKSSF Chapparappadavu Zone',
+    'SKSSF ചപ്പാരപ്പടവ് മേഖലാ കമ്മിറ്റിയുടെ സംഘടനാ പ്രവർത്തനങ്ങൾ ഡിജിറ്റലായി ഏകോപിപ്പിക്കുന്നതിനായി വികസിപ്പിച്ച ആപ്ലിക്കേഷനാണ് MASĪRA. മേഖലയിലെ ശാഖകൾ, ക്ലസ്റ്ററുകൾ, ഭാരവാഹികൾ എന്നിവരെ ഒരു ഏകീകൃത ഡിജിറ്റൽ സംവിധാനത്തിലൂടെ ബന്ധിപ്പിച്ച് ശാഖാ പര്യടന പ്രവർത്തനങ്ങൾ ക്രമബദ്ധമാക്കാനും വിലയിരുത്താനും ലക്ഷ്യമിടുന്നു.',
+    E'SKSSF ചപ്പാരപ്പടവ് മേഖലാ കമ്മിറ്റിക്കായി പ്രത്യേകം വികസിപ്പിച്ചത്\nശാഖാ പര്യടന പ്രവർത്തനങ്ങളുടെ ഡിജിറ്റൽ ഏകോപനം\nശാഖകളുടെ പ്രവർത്തന വിലയിരുത്തലും റിപ്പോർട്ടിംഗും\nശാഖകൾ, ക്ലസ്റ്ററുകൾ, ഭാരവാഹികൾ എന്നിവരുടെ ഏകീകൃത ശൃംഖല\nസംഘടനാ സംവിധാനം ശക്തിപ്പെടുത്തുന്ന മാനേജ്മെന്റ് പ്ലാറ്റ്ഫോം',
+    'assets/masira-icon.jpg', '', 'Organizational App',
+    '["Organizational Management App","SKSSF Chapparappadavu Zone"]'::jsonb,
+    '', '', 'published', TRUE, 5,
+    'blue', 'fa-solid fa-landmark'
+WHERE NOT EXISTS (
+    SELECT 1 FROM public.portfolio_projects WHERE name = 'MASĪRA'
 );
 
 -- Row Level Security: Public can only read published projects

@@ -200,6 +200,29 @@ function seedInitialProjectsIfEmpty() {
             display_order: 4,
             banner_theme: 'emerald',
             banner_icon: 'fa-solid fa-mosque'
+        },
+        {
+            name: 'MASĪRA',
+            heading: 'Organizational Coordination App – SKSSF Chapparappadavu Zone',
+            short_description: 'SKSSF ചപ്പാരപ്പടവ് മേഖലാ കമ്മിറ്റിയുടെ സംഘടനാ പ്രവർത്തനങ്ങൾ ഡിജിറ്റലായി ഏകോപിപ്പിക്കുന്നതിനായി വികസിപ്പിച്ച ആപ്ലിക്കേഷനാണ് MASĪRA. മേഖലയിലെ ശാഖകൾ, ക്ലസ്റ്ററുകൾ, ഭാരവാഹികൾ എന്നിവരെ ഒരു ഏകീകൃത ഡിജിറ്റൽ സംവിധാനത്തിലൂടെ ബന്ധിപ്പിച്ച് ശാഖാ പര്യടന പ്രവർത്തനങ്ങൾ ക്രമബദ്ധമാക്കാനും വിലയിരുത്താനും ലക്ഷ്യമിടുന്നു.',
+            full_description: [
+                'SKSSF ചപ്പാരപ്പടവ് മേഖലാ കമ്മിറ്റിക്കായി പ്രത്യേകം വികസിപ്പിച്ചത്',
+                'ശാഖാ പര്യടന പ്രവർത്തനങ്ങളുടെ ഡിജിറ്റൽ ഏകോപനം',
+                'ശാഖകളുടെ പ്രവർത്തന വിലയിരുത്തലും റിപ്പോർട്ടിംഗും',
+                'ശാഖകൾ, ക്ലസ്റ്ററുകൾ, ഭാരവാഹികൾ എന്നിവരുടെ ഏകീകൃത ശൃംഖല',
+                'സംഘടനാ സംവിധാനം ശക്തിപ്പെടുത്തുന്ന മാനേജ്മെന്റ് പ്ലാറ്റ്ഫോം'
+            ].join('\n'),
+            logo_url: 'assets/masira-icon.jpg',
+            cover_image: '',
+            category: 'Organizational App',
+            technologies: ['Organizational Management App', 'SKSSF Chapparappadavu Zone'],
+            live_url: '',
+            github_url: '',
+            status: 'published',
+            is_featured: 1,
+            display_order: 5,
+            banner_theme: 'blue',
+            banner_icon: 'fa-solid fa-landmark'
         }
     ];
 
