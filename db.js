@@ -156,6 +156,23 @@ function seedInitialProjectsIfEmpty() {
             display_order: 3,
             banner_theme: 'amber',
             banner_icon: 'fa-solid fa-book-bookmark'
+        },
+        {
+            name: 'FESTIVA',
+            heading: 'FESTIVA – Smart Fest Management Platform',
+            short_description: 'A comprehensive web-based festival management platform to digitally organize educational festivals, programs, teams, live scoreboards, posters, and championship standings.',
+            full_description: 'FESTIVA is a comprehensive, professional web-based festival management platform designed to digitally organize and manage educational festivals, competitions, and institutional events.\n\nIt provides a centralized platform for students, teachers, parents, and the public to access festival schedules and published results online.\n\nKey Features:\n• Program Management: Organize and categorize competition programs and track program-wise results.\n• Student Management: Manage participating students, individual achievements, and student-wise results.\n• Team Management: Create and manage teams, monitor performance, and display team-wise scores and rankings.\n• Live Results & Scoreboard: Publish real-time competition results with student-wise, team-wise, and program-wise scores.\n• Poster Management: Upload and publish official festival posters, announcements, and event updates.\n• Championship Section: Track overall championship points, leading teams, and live championship standings.',
+            logo_url: '',
+            cover_image: '',
+            category: 'Fest Management',
+            technologies: ['Live Scoreboard', 'Team Rankings', 'Program & Poster Mgmt', 'Vercel'],
+            live_url: 'https://festiva-muhsin.vercel.app/',
+            github_url: '',
+            status: 'published',
+            is_featured: 1,
+            display_order: 4,
+            banner_theme: 'indigo',
+            banner_icon: 'fa-solid fa-trophy'
         }
     ];
 

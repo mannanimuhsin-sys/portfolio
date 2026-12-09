@@ -498,7 +498,7 @@
                         <div class="project-footer">
                             ${liveUrl ? `
                                 <a href="${escapeHtml(liveUrl)}" target="_blank" rel="noopener noreferrer" class="btn-project-link">
-                                    <span>Open App</span>
+                                    <span>Live Demo</span>
                                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                 </a>
                             ` : ''}
@@ -510,7 +510,7 @@
                             ` : ''}
                             <button type="button" class="btn-project-secondary btn-view-details" data-project-id="${project.id}">
                                 <i class="fa-solid fa-id-card"></i>
-                                <span>App Profile</span>
+                                <span>View Project</span>
                             </button>
                         </div>
                     </div>
@@ -570,7 +570,7 @@
                 <div class="detail-actions">
                     ${liveUrl ? `
                         <a href="${escapeHtml(liveUrl)}" target="_blank" rel="noopener noreferrer" class="btn-project-link">
-                            <span>Open Live Website</span>
+                            <span>Live Demo</span>
                             <i class="fa-solid fa-arrow-up-right-from-square"></i>
                         </a>
                     ` : ''}

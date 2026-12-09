@@ -66,6 +66,16 @@ SELECT * FROM (
         '["Python","Django","SQLite/PostgreSQL"]'::jsonb,
         '', '', 'published', TRUE, 3,
         'amber', 'fa-solid fa-book-bookmark'
+    ),
+    (
+        'FESTIVA',
+        'FESTIVA – Smart Fest Management Platform',
+        'A comprehensive web-based festival management platform to digitally organize educational festivals, programs, teams, live scoreboards, posters, and championship standings.',
+        E'FESTIVA is a comprehensive, professional web-based festival management platform designed to digitally organize and manage educational festivals, competitions, and institutional events.\n\nIt provides a centralized platform for students, teachers, parents, and the public to access festival schedules and published results online.\n\nKey Features:\n• Program Management: Organize and categorize competition programs and track program-wise results.\n• Student Management: Manage participating students, individual achievements, and student-wise results.\n• Team Management: Create and manage teams, monitor performance, and display team-wise scores and rankings.\n• Live Results & Scoreboard: Publish real-time competition results with student-wise, team-wise, and program-wise scores.\n• Poster Management: Upload and publish official festival posters, announcements, and event updates.\n• Championship Section: Track overall championship points, leading teams, and live championship standings.',
+        '', '', 'Fest Management',
+        '["Live Scoreboard","Team Rankings","Program & Poster Mgmt","Vercel"]'::jsonb,
+        'https://festiva-muhsin.vercel.app/', '', 'published', TRUE, 4,
+        'indigo', 'fa-solid fa-trophy'
     )
 ) AS seed_data(
     name, heading, short_description, full_description,
@@ -74,6 +84,26 @@ SELECT * FROM (
     banner_theme, banner_icon
 )
 WHERE NOT EXISTS (SELECT 1 FROM public.portfolio_projects);
+
+-- Also ensure FESTIVA is added if portfolio_projects was already seeded earlier
+INSERT INTO public.portfolio_projects (
+    name, heading, short_description, full_description,
+    logo_url, cover_image, category, technologies,
+    live_url, github_url, status, is_featured, display_order,
+    banner_theme, banner_icon
+)
+SELECT
+    'FESTIVA',
+    'FESTIVA – Smart Fest Management Platform',
+    'A comprehensive web-based festival management platform to digitally organize educational festivals, programs, teams, live scoreboards, posters, and championship standings.',
+    E'FESTIVA is a comprehensive, professional web-based festival management platform designed to digitally organize and manage educational festivals, competitions, and institutional events.\n\nIt provides a centralized platform for students, teachers, parents, and the public to access festival schedules and published results online.\n\nKey Features:\n• Program Management: Organize and categorize competition programs and track program-wise results.\n• Student Management: Manage participating students, individual achievements, and student-wise results.\n• Team Management: Create and manage teams, monitor performance, and display team-wise scores and rankings.\n• Live Results & Scoreboard: Publish real-time competition results with student-wise, team-wise, and program-wise scores.\n• Poster Management: Upload and publish official festival posters, announcements, and event updates.\n• Championship Section: Track overall championship points, leading teams, and live championship standings.',
+    '', '', 'Fest Management',
+    '["Live Scoreboard","Team Rankings","Program & Poster Mgmt","Vercel"]'::jsonb,
+    'https://festiva-muhsin.vercel.app/', '', 'published', TRUE, 4,
+    'indigo', 'fa-solid fa-trophy'
+WHERE NOT EXISTS (
+    SELECT 1 FROM public.portfolio_projects WHERE name = 'FESTIVA'
+);
 
 -- Row Level Security: Public can only read published projects
 ALTER TABLE public.portfolio_projects ENABLE ROW LEVEL SECURITY;
