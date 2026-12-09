@@ -1,7 +1,7 @@
 (function () {
     'use strict';
 
-    const { apiUrl, escapeHtml, sanitizeUrl, showToast, reloadProjects } = window.PortfolioApp;
+    const { client, localFetch, escapeHtml, sanitizeUrl, showToast, reloadProjects } = window.PortfolioApp;
 
     const adminEntryBtn = document.getElementById('adminEntryBtn');
     const loginModal = document.getElementById('adminLoginModal');
@@ -84,24 +84,6 @@
     let currentView = 'all';
     let pendingDeleteId = null;
 
-    async function apiFetch(path, options = {}) {
-        const res = await fetch(apiUrl(path), {
-            credentials: 'include',
-            headers: {
-                'Content-Type': 'application/json',
-                ...(options.headers || {})
-            },
-            ...options
-        });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok) {
-            const err = new Error(data.error || `Request failed (${res.status})`);
-            err.status = res.status;
-            throw err;
-        }
-        return data;
-    }
-
     function openLoginModal() {
         if (!loginModal) return;
         loginErrorMsg.hidden = true;
@@ -150,14 +132,19 @@
 
     async function handleAdminEntryClick() {
         try {
-            const session = await apiFetch('/api/auth/session', { method: 'GET' });
-            if (session.authenticated) {
+            const session = await client.checkSession();
+            if (session && session.authenticated) {
                 await openDashboard();
             } else {
                 openLoginModal();
             }
         } catch (err) {
-            showToast('Unable to reach authentication server.', true);
+            showToast(
+                client.isSupabaseMode
+                    ? 'Unable to reach Supabase authentication.'
+                    : 'Configure Supabase in config.js or start the local server.',
+                true
+            );
         }
     }
 
@@ -194,10 +181,7 @@
             loginSubmitBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i><span>Verifying...</span>';
 
             try {
-                await apiFetch('/api/auth/login', {
-                    method: 'POST',
-                    body: JSON.stringify({ password })
-                });
+                await client.login(password);
                 showToast('Welcome back! Admin session active.');
                 await openDashboard();
             } catch (err) {
@@ -216,7 +200,7 @@
     // =========================================================================
     async function fetchAdminProjects() {
         try {
-            const data = await apiFetch('/api/admin/projects', { method: 'GET' });
+            const data = await client.listAdminProjects();
             adminProjects = Array.isArray(data.projects) ? data.projects : [];
             const stats = data.stats || {
                 total: adminProjects.length,
@@ -381,10 +365,7 @@
 
         if (action === 'toggle-featured') {
             try {
-                await apiFetch(`/api/admin/projects/${id}`, {
-                    method: 'PATCH',
-                    body: JSON.stringify({ is_featured: !project.is_featured })
-                });
+                await client.saveProject(id, { is_featured: !project.is_featured });
                 showToast(project.is_featured ? 'Removed from Featured.' : 'Marked as Featured.');
                 await Promise.all([fetchAdminProjects(), reloadProjects()]);
             } catch (err) {
@@ -396,10 +377,7 @@
         if (action === 'toggle-status') {
             const nextStatus = project.status === 'published' ? 'draft' : 'published';
             try {
-                await apiFetch(`/api/admin/projects/${id}`, {
-                    method: 'PATCH',
-                    body: JSON.stringify({ status: nextStatus })
-                });
+                await client.saveProject(id, { status: nextStatus });
                 showToast(nextStatus === 'published' ? 'Application published to portfolio.' : 'Application moved to drafts.');
                 await Promise.all([fetchAdminProjects(), reloadProjects()]);
             } catch (err) {
@@ -418,10 +396,7 @@
             reordered.splice(swapIndex, 0, moved);
 
             try {
-                await apiFetch('/api/admin/projects/reorder', {
-                    method: 'POST',
-                    body: JSON.stringify({ orderedIds: reordered.map(p => p.id) })
-                });
+                await client.reorderProjects(reordered.map(p => p.id));
                 showToast('Application display order updated.');
                 await Promise.all([fetchAdminProjects(), reloadProjects()]);
             } catch (err) {
@@ -521,7 +496,25 @@
     fieldLogoUrl?.addEventListener('input', () => updateImagePreview(fieldLogoUrl.value, logoPreviewBox));
     fieldCoverImage?.addEventListener('input', () => updateImagePreview(fieldCoverImage.value, coverPreviewBox));
 
-    async function handleImageFileUpload(file, targetInput, previewBox) {
+    function compressImageDataUrl(rawDataUrl, maxWidth) {
+        return new Promise((resolve, reject) => {
+            const img = new Image();
+            img.onload = () => {
+                const scale = img.width > maxWidth ? maxWidth / img.width : 1;
+                const canvas = document.createElement('canvas');
+                canvas.width = Math.max(1, Math.round(img.width * scale));
+                canvas.height = Math.max(1, Math.round(img.height * scale));
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                const out = canvas.toDataURL('image/webp', 0.86);
+                resolve(out.startsWith('data:image/webp') ? out : canvas.toDataURL('image/jpeg', 0.85));
+            };
+            img.onerror = () => reject(new Error('Unsupported image format.'));
+            img.src = rawDataUrl;
+        });
+    }
+
+    async function handleImageFileUpload(file, targetInput, previewBox, maxWidth) {
         if (!file) return;
         if (file.size > 3 * 1024 * 1024) {
             showToast('Image must be 3 MB or smaller.', true);
@@ -530,16 +523,23 @@
         const reader = new FileReader();
         reader.onload = async () => {
             try {
-                const res = await apiFetch('/api/admin/upload', {
-                    method: 'POST',
-                    body: JSON.stringify({
-                        filename: file.name,
-                        dataUrl: reader.result
-                    })
-                });
-                targetInput.value = res.url;
-                updateImagePreview(res.url, previewBox);
-                showToast('Image uploaded successfully.');
+                if (client.isSupabaseMode) {
+                    const optimized = await compressImageDataUrl(reader.result, maxWidth);
+                    targetInput.value = optimized;
+                    updateImagePreview(optimized, previewBox);
+                    showToast('Image prepared and attached.');
+                } else {
+                    const res = await localFetch('/api/admin/upload', {
+                        method: 'POST',
+                        body: JSON.stringify({
+                            filename: file.name,
+                            dataUrl: reader.result
+                        })
+                    });
+                    targetInput.value = res.url;
+                    updateImagePreview(res.url, previewBox);
+                    showToast('Image uploaded successfully.');
+                }
             } catch (err) {
                 showToast(err.message || 'Image upload failed.', true);
             }
@@ -549,13 +549,13 @@
 
     uploadLogoInput?.addEventListener('change', (e) => {
         const file = e.target.files?.[0];
-        handleImageFileUpload(file, fieldLogoUrl, logoPreviewBox);
+        handleImageFileUpload(file, fieldLogoUrl, logoPreviewBox, 256);
         e.target.value = '';
     });
 
     uploadCoverInput?.addEventListener('change', (e) => {
         const file = e.target.files?.[0];
-        handleImageFileUpload(file, fieldCoverImage, coverPreviewBox);
+        handleImageFileUpload(file, fieldCoverImage, coverPreviewBox, 1200);
         e.target.value = '';
     });
 
@@ -584,19 +584,8 @@
         saveAppBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i><span>Saving...</span>';
 
         try {
-            if (id) {
-                await apiFetch(`/api/admin/projects/${id}`, {
-                    method: 'PUT',
-                    body: JSON.stringify(payload)
-                });
-                showToast('Application updated permanently.');
-            } else {
-                await apiFetch('/api/admin/projects', {
-                    method: 'POST',
-                    body: JSON.stringify(payload)
-                });
-                showToast('New application added to portfolio.');
-            }
+            await client.saveProject(id, payload);
+            showToast(id ? 'Application updated permanently.' : 'New application added to portfolio.');
             await Promise.all([fetchAdminProjects(), reloadProjects()]);
             switchAdminView('all');
         } catch (err) {
@@ -626,7 +615,7 @@
         if (!pendingDeleteId) return;
         const targetId = pendingDeleteId;
         try {
-            await apiFetch(`/api/admin/projects/${targetId}`, { method: 'DELETE' });
+            await client.deleteProject(targetId);
             closeDeleteModal();
             showToast('Application deleted permanently.');
             await Promise.all([fetchAdminProjects(), reloadProjects()]);
@@ -643,13 +632,7 @@
             return;
         }
         try {
-            await apiFetch('/api/auth/change-password', {
-                method: 'POST',
-                body: JSON.stringify({
-                    currentPassword: currentPassInput.value,
-                    newPassword: newPassInput.value
-                })
-            });
+            await client.changePassword(currentPassInput.value, newPassInput.value);
             changePasswordForm.reset();
             showToast('Admin password updated securely.');
         } catch (err) {
@@ -674,11 +657,7 @@
     returnToPortfolioBtn?.addEventListener('click', closeDashboard);
 
     adminLogoutBtn?.addEventListener('click', async () => {
-        try {
-            await apiFetch('/api/auth/logout', { method: 'POST' });
-        } catch {
-            // proceed with UI cleanup even if network errored
-        }
+        await client.logout().catch(() => {});
         closeDashboard();
         showToast('Logged out of Admin Dashboard.');
     });

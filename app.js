@@ -1,11 +1,235 @@
 (function () {
     'use strict';
 
-    const apiBase = (window.PORTFOLIO_CONFIG && window.PORTFOLIO_CONFIG.apiBaseUrl) || '';
+    const cfg = window.PORTFOLIO_CONFIG || {};
+    const supabaseUrl = String(cfg.supabaseUrl || '').trim().replace(/\/+$/, '');
+    const supabaseAnonKey = String(cfg.supabaseAnonKey || '').trim();
+    const apiBase = String(cfg.apiBaseUrl || '').trim().replace(/\/+$/, '');
+    const isSupabaseMode = Boolean(supabaseUrl && supabaseAnonKey);
+
+    const SB_TOKEN_STORAGE_KEY = 'portfolio_admin_sb_session';
+
+    function getStoredToken() {
+        try {
+            const raw = localStorage.getItem(SB_TOKEN_STORAGE_KEY);
+            if (!raw) return '';
+            const parsed = JSON.parse(raw);
+            if (!parsed || !parsed.token) return '';
+            if (parsed.expiresAt && Number(parsed.expiresAt) <= Date.now()) {
+                localStorage.removeItem(SB_TOKEN_STORAGE_KEY);
+                return '';
+            }
+            return String(parsed.token);
+        } catch {
+            return '';
+        }
+    }
+
+    function setStoredToken(token, expiresAt) {
+        try {
+            if (!token) {
+                localStorage.removeItem(SB_TOKEN_STORAGE_KEY);
+                return;
+            }
+            localStorage.setItem(SB_TOKEN_STORAGE_KEY, JSON.stringify({ token, expiresAt }));
+        } catch {
+            // ignore storage errors
+        }
+    }
 
     function apiUrl(path) {
         return `${apiBase}${path}`;
     }
+
+    async function supabaseRest(path, options = {}) {
+        const res = await fetch(`${supabaseUrl}/rest/v1${path}`, {
+            ...options,
+            headers: {
+                apikey: supabaseAnonKey,
+                Authorization: `Bearer ${supabaseAnonKey}`,
+                'Content-Type': 'application/json',
+                ...(options.headers || {})
+            }
+        });
+        const data = await res.json().catch(() => null);
+        if (!res.ok) {
+            const msg = (data && (data.message || data.error || data.hint)) || `Supabase error (${res.status})`;
+            const err = new Error(msg);
+            err.status = res.status === 401 || (data && data.code === '28000') ? 401 : res.status;
+            throw err;
+        }
+        return data;
+    }
+
+    async function supabaseRpc(fnName, params = {}) {
+        const data = await supabaseRest(`/rpc/${fnName}`, {
+            method: 'POST',
+            body: JSON.stringify(params)
+        });
+        return data;
+    }
+
+    async function localFetch(path, options = {}) {
+        const res = await fetch(apiUrl(path), {
+            credentials: 'include',
+            headers: {
+                'Content-Type': 'application/json',
+                ...(options.headers || {})
+            },
+            ...options
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+            const err = new Error(data.error || `Request failed (${res.status})`);
+            err.status = res.status;
+            throw err;
+        }
+        return data;
+    }
+
+    function normalizeProjectTechnologies(value) {
+        if (Array.isArray(value)) {
+            return value.map(t => String(t).trim()).filter(Boolean);
+        }
+        if (typeof value === 'string') {
+            return value.split(',').map(t => t.trim()).filter(Boolean);
+        }
+        return [];
+    }
+
+    const client = {
+        isSupabaseMode,
+
+        async listPublicProjects() {
+            if (isSupabaseMode) {
+                const rows = await supabaseRest('/portfolio_projects?status=eq.published&order=display_order.asc,id.asc&select=*');
+                return Array.isArray(rows) ? rows : [];
+            }
+            const data = await localFetch('/api/projects', { method: 'GET' });
+            return Array.isArray(data.projects) ? data.projects : [];
+        },
+
+        async checkSession() {
+            if (isSupabaseMode) {
+                const token = getStoredToken();
+                if (!token) return { authenticated: false };
+                const res = await supabaseRpc('admin_verify_session', { p_token: token });
+                if (!res || !res.authenticated) {
+                    setStoredToken('');
+                    return { authenticated: false };
+                }
+                return res;
+            }
+            return localFetch('/api/auth/session', { method: 'GET' });
+        },
+
+        async login(password) {
+            if (isSupabaseMode) {
+                const res = await supabaseRpc('admin_login', { p_password: password });
+                if (!res || !res.authenticated || !res.token) {
+                    const err = new Error((res && res.error) || 'Invalid admin password.');
+                    err.status = 401;
+                    throw err;
+                }
+                setStoredToken(res.token, res.expiresAt || Date.now() + 24 * 60 * 60 * 1000);
+                return res;
+            }
+            return localFetch('/api/auth/login', {
+                method: 'POST',
+                body: JSON.stringify({ password })
+            });
+        },
+
+        async logout() {
+            if (isSupabaseMode) {
+                const token = getStoredToken();
+                setStoredToken('');
+                if (token) {
+                    await supabaseRpc('admin_logout', { p_token: token }).catch(() => {});
+                }
+                return { ok: true };
+            }
+            return localFetch('/api/auth/logout', { method: 'POST' });
+        },
+
+        async changePassword(currentPassword, newPassword) {
+            if (isSupabaseMode) {
+                const token = getStoredToken();
+                const res = await supabaseRpc('admin_change_password', {
+                    p_token: token,
+                    p_current_password: currentPassword,
+                    p_new_password: newPassword
+                });
+                if (!res || !res.ok) {
+                    throw new Error((res && res.error) || 'Could not update password.');
+                }
+                return res;
+            }
+            return localFetch('/api/auth/change-password', {
+                method: 'POST',
+                body: JSON.stringify({ currentPassword, newPassword })
+            });
+        },
+
+        async listAdminProjects() {
+            if (isSupabaseMode) {
+                const token = getStoredToken();
+                return supabaseRpc('admin_list_projects', { p_token: token });
+            }
+            return localFetch('/api/admin/projects', { method: 'GET' });
+        },
+
+        async saveProject(id, payload) {
+            if (isSupabaseMode) {
+                const token = getStoredToken();
+                const normalized = { ...payload };
+                if (id) normalized.id = id;
+                if (normalized.technologies !== undefined) {
+                    normalized.technologies = normalizeProjectTechnologies(normalized.technologies);
+                }
+                return supabaseRpc('admin_save_project', {
+                    p_token: token,
+                    p_project: normalized
+                });
+            }
+            if (id) {
+                const method = Object.keys(payload).length <= 2 ? 'PATCH' : 'PUT';
+                return localFetch(`/api/admin/projects/${id}`, {
+                    method,
+                    body: JSON.stringify(payload)
+                });
+            }
+            return localFetch('/api/admin/projects', {
+                method: 'POST',
+                body: JSON.stringify(payload)
+            });
+        },
+
+        async deleteProject(id) {
+            if (isSupabaseMode) {
+                const token = getStoredToken();
+                return supabaseRpc('admin_delete_project', {
+                    p_token: token,
+                    p_id: Number(id)
+                });
+            }
+            return localFetch(`/api/admin/projects/${id}`, { method: 'DELETE' });
+        },
+
+        async reorderProjects(orderedIds) {
+            if (isSupabaseMode) {
+                const token = getStoredToken();
+                return supabaseRpc('admin_reorder_projects', {
+                    p_token: token,
+                    p_ordered_ids: orderedIds.map(Number)
+                });
+            }
+            return localFetch('/api/admin/projects/reorder', {
+                method: 'POST',
+                body: JSON.stringify({ orderedIds })
+            });
+        }
+    };
 
     function escapeHtml(value) {
         return String(value ?? '')
@@ -22,6 +246,9 @@
         if (!trimmed) return '';
         if (trimmed.startsWith('/uploads/') || trimmed.startsWith('uploads/')) {
             return trimmed.startsWith('/') ? trimmed : `/${trimmed}`;
+        }
+        if (/^data:image\/(png|jpeg|jpg|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(trimmed)) {
+            return trimmed;
         }
         try {
             const parsed = new URL(trimmed);
@@ -389,10 +616,7 @@
     async function loadPublicProjects() {
         if (!projectsGrid) return;
         try {
-            const res = await fetch(apiUrl('/api/projects'), { credentials: 'include' });
-            if (!res.ok) throw new Error('Failed to load projects');
-            const data = await res.json();
-            publicProjects = Array.isArray(data.projects) ? data.projects : [];
+            publicProjects = await client.listPublicProjects();
             if (statAppsCount) {
                 statAppsCount.textContent = String(publicProjects.length);
             }
@@ -402,10 +626,13 @@
             renderFilterPills();
             renderPublicProjects();
         } catch (err) {
+            const msg = isSupabaseMode
+                ? 'Unable to load applications from Supabase. Verify supabaseUrl, supabaseAnonKey, and supabase/schema.sql.'
+                : 'Database connection pending: configure Supabase keys in config.js (for GitHub Pages) or start the local server with npm start.';
             projectsGrid.innerHTML = `
                 <div class="projects-empty">
-                    <i class="fa-solid fa-server fa-lg"></i>
-                    <span>Unable to connect to the portfolio database server. Start the backend server with <code>npm start</code> to load applications.</span>
+                    <i class="fa-solid fa-database fa-lg"></i>
+                    <span>${escapeHtml(msg)}</span>
                 </div>
             `;
         }
@@ -413,6 +640,8 @@
 
     window.PortfolioApp = {
         apiUrl,
+        localFetch,
+        client,
         escapeHtml,
         sanitizeUrl,
         showToast,
