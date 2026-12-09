@@ -6,7 +6,7 @@
       "heading": "Smart Fest Management Platform",
       "short_description": "വിദ്യാർത്ഥികളുടെ മത്സരങ്ങൾ, ടീമുകൾ, പ്രോഗ്രാമുകൾ, ലൈവ് റിസൾട്ടുകൾ, സ്കോർബോർഡ്, പോസ്റ്ററുകൾ, ചാമ്പ്യൻഷിപ്പ് എന്നിവ നിയന്ത്രിക്കാനും പ്രസിദ്ധീകരിക്കാനുമുള്ള സമ്പൂർണ ഫെസ്റ്റ് മാനേജ്മെന്റ് പ്ലാറ്റ്ഫോം.",
       "full_description": "പ്രോഗ്രാം മാനേജ്മെന്റ്\nവിദ്യാർത്ഥികളുടെ റിസൾട്ടുകൾ\nടീം മാനേജ്മെന്റ്\nലൈവ് സ്കോർബോർഡ്\nപോസ്റ്റർ പ്രസിദ്ധീകരണം\nചാമ്പ്യൻഷിപ്പ് പോയിന്റുകളും റാങ്കിങ്ങും",
-      "logo_url": "",
+      "logo_url": "assets/festiva-icon.jpg",
       "cover_image": "",
       "category": "Fest Management",
       "technologies": [
@@ -23,7 +23,7 @@
       "banner_theme": "indigo",
       "banner_icon": "fa-solid fa-trophy",
       "created_at": "2026-12-09 14:31:55",
-      "updated_at": "2026-12-09 14:31:55"
+      "updated_at": "2026-12-09 14:34:54"
     },
     {
       "id": 10,

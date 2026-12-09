@@ -42,7 +42,7 @@ SELECT * FROM (
         'Smart Fest Management Platform',
         'വിദ്യാർത്ഥികളുടെ മത്സരങ്ങൾ, ടീമുകൾ, പ്രോഗ്രാമുകൾ, ലൈവ് റിസൾട്ടുകൾ, സ്കോർബോർഡ്, പോസ്റ്ററുകൾ, ചാമ്പ്യൻഷിപ്പ് എന്നിവ നിയന്ത്രിക്കാനും പ്രസിദ്ധീകരിക്കാനുമുള്ള സമ്പൂർണ ഫെസ്റ്റ് മാനേജ്മെന്റ് പ്ലാറ്റ്ഫോം.',
         E'പ്രോഗ്രാം മാനേജ്മെന്റ്\nവിദ്യാർത്ഥികളുടെ റിസൾട്ടുകൾ\nടീം മാനേജ്മെന്റ്\nലൈവ് സ്കോർബോർഡ്\nപോസ്റ്റർ പ്രസിദ്ധീകരണം\nചാമ്പ്യൻഷിപ്പ് പോയിന്റുകളും റാങ്കിങ്ങും',
-        '', '', 'Fest Management',
+        'assets/festiva-icon.jpg', '', 'Fest Management',
         '["Web App","Live Scoreboard","Team Rankings","Vercel"]'::jsonb,
         'https://festiva-muhsin.vercel.app/', '', 'published', TRUE, 1,
         'indigo', 'fa-solid fa-trophy'
@@ -107,6 +107,11 @@ SELECT
 WHERE NOT EXISTS (
     SELECT 1 FROM public.portfolio_projects WHERE name = 'FESTIVA'
 );
+
+UPDATE public.portfolio_projects
+SET logo_url = 'assets/festiva-icon.jpg',
+    updated_at = NOW()
+WHERE name = 'FESTIVA' AND (logo_url IS NULL OR logo_url = '');
 
 -- Ensure Official Website of Muhammad Sa’adi Valanchery exists if table was already seeded
 INSERT INTO public.portfolio_projects (

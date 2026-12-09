@@ -118,7 +118,7 @@ function seedInitialProjectsIfEmpty() {
                 'പോസ്റ്റർ പ്രസിദ്ധീകരണം',
                 'ചാമ്പ്യൻഷിപ്പ് പോയിന്റുകളും റാങ്കിങ്ങും'
             ].join('\n'),
-            logo_url: '',
+            logo_url: 'assets/festiva-icon.jpg',
             cover_image: '',
             category: 'Fest Management',
             technologies: ['Web App', 'Live Scoreboard', 'Team Rankings', 'Vercel'],
