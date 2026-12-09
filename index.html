@@ -3,9 +3,9 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="google-site-verification" content="HUwfSaKZjE0L1uUTrx7RSZDbEWY2C8c__vYxCW-YJyM" />
-    <title>Muhsin Mannani | Executive Portfolio & Profile | മുഹ്സിൻ മന്നാനി</title>
+    <title>Muhsin Mannani | Executive Portfolio &amp; Profile | മുഹ്സിൻ മന്നാനി</title>
 
     <!-- Primary Meta Tags -->
     <meta name="title" content="Muhsin Mannani | Executive Portfolio & Profile | മുഹ്സിൻ മന്നാനി">
@@ -54,320 +54,257 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 
-<body>
+<body class="app-body">
 
-    <!-- Sticky Navigation -->
-    <nav class="navbar" id="navbar">
-        <div class="nav-container">
-            <a href="#home" class="nav-logo">
-                <div class="logo-icon"><i class="fa-solid fa-user-tie"></i></div>
-                <div class="logo-text">
-                    <span class="logo-name">Muhsin Mannani</span>
-                    <span class="logo-sub">Executive Portfolio</span>
+    <!-- Compact App Top Bar -->
+    <header class="app-topbar" id="navbar">
+        <div class="app-topbar-inner">
+            <a href="#profile" class="app-brand" data-tab-link="profile">
+                <img src="profile.jpg" alt="Muhsin Mannani" class="app-brand-avatar">
+                <div class="app-brand-text">
+                    <span class="app-brand-name">Muhsin Mannani</span>
+                    <span class="app-brand-sub" id="topbarSubtitle">Executive Profile</span>
                 </div>
             </a>
-            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false">
-                <i class="fa-solid fa-bars-staggered"></i>
-            </button>
-            <ul class="nav-menu" id="navMenu">
-                <li><a href="#about" class="nav-link" data-section="about">About</a></li>
-                <li><a href="#roles" class="nav-link" data-section="roles">Leadership</a></li>
-                <li><a href="#skills" class="nav-link" data-section="skills">Expertise</a></li>
-                <li><a href="#projects" class="nav-link" data-section="projects">Applications</a></li>
-                <li><a href="#contact" class="nav-link nav-cta" data-section="contact"><i class="fa-solid fa-paper-plane"></i> Contact</a></li>
-            </ul>
-        </div>
-    </nav>
 
-    <!-- Executive Hero Section -->
-    <header class="hero" id="home">
-        <div class="hero-bg-overlay"></div>
-        <div class="hero-grid-pattern"></div>
-        <div class="container hero-content">
-            <!-- Profile Photo Container -->
-            <div class="profile-frame">
-                <div class="profile-img-wrapper">
-                    <img src="profile.jpg" alt="Muhsin Mannani" class="profile-img">
-                    <span class="status-indicator" title="Available for Consultation & Projects"></span>
-                </div>
+            <!-- Desktop Segmented Tab Switcher (mirrors bottom bar) -->
+            <nav class="top-tab-switcher" aria-label="Primary app sections">
+                <button type="button" class="top-tab-btn active" data-tab="profile">
+                    <i class="fa-solid fa-user-tie"></i>
+                    <span>Profile</span>
+                </button>
+                <button type="button" class="top-tab-btn" data-tab="contact">
+                    <i class="fa-solid fa-address-book"></i>
+                    <span>Contact</span>
+                </button>
+                <button type="button" class="top-tab-btn" data-tab="apps">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <span>Apps &amp; Works</span>
+                </button>
+            </nav>
+
+            <div class="app-topbar-status">
+                <span class="live-dot"></span>
+                <span>Available</span>
             </div>
-
-            <!-- Profile Badge & Names -->
-            <div class="profile-badge">
-                <i class="fa-solid fa-certificate"></i> Official Executive Portfolio &bull; Application & Web Developer
-            </div>
-
-            <h1 class="hero-name">Muhsin Mannani</h1>
-            <h2 class="hero-name-ml">മുഹ്സിൻ മന്നാനി</h2>
-
-            <!-- Dynamic Typed Roles Subtitle -->
-            <div class="subtitle-wrapper">
-                <span id="typed-text"></span><span class="cursor-blink">|</span>
-            </div>
-
-            <!-- QUICK CONNECT DIRECT ACTION BUTTONS -->
-            <div class="quick-connect-container">
-                <a href="https://youtube.com/@muhsinmannani-s7c?si=1H8YUvj_UIB0LPZX" target="_blank" rel="noopener noreferrer" class="qc-btn qc-youtube" title="Subscribe on YouTube">
-                    <i class="fa-brands fa-youtube"></i>
-                    <span>YouTube</span>
-                </a>
-                <a href="https://wa.me/917559950633" target="_blank" rel="noopener noreferrer" class="qc-btn qc-whatsapp" title="Connect on WhatsApp">
-                    <i class="fa-brands fa-whatsapp"></i>
-                    <span>WhatsApp</span>
-                </a>
-                <a href="tel:+917559950633" class="qc-btn qc-call" title="Call directly">
-                    <i class="fa-solid fa-phone"></i>
-                    <span>Call Now</span>
-                </a>
-                <a href="https://t.me/+917559950633" target="_blank" rel="noopener noreferrer" class="qc-btn qc-telegram" title="Connect on Telegram">
-                    <i class="fa-brands fa-telegram"></i>
-                    <span>Telegram</span>
-                </a>
-                <a href="https://www.instagram.com/muhsin_mannani?igsh=MWZlajU5enh2MmtkMg==" target="_blank" rel="noopener noreferrer" class="qc-btn qc-instagram" title="Follow on Instagram">
-                    <i class="fa-brands fa-instagram"></i>
-                    <span>Instagram</span>
-                </a>
-            </div>
-
-            <!-- Clean Feature Tags -->
-            <div class="hero-tags">
-                <span class="tag"><i class="fa-solid fa-code"></i> Application &amp; Web Developer</span>
-                <span class="tag"><i class="fa-solid fa-robot"></i> Certified AI Teacher Trainer</span>
-                <span class="tag"><i class="fa-solid fa-mosque"></i> Sadar Muallim &amp; Qatheeb</span>
-                <span class="tag"><i class="fa-solid fa-brain"></i> Certified Hypnotist</span>
-                <span class="tag tag-highlight"><i class="fa-solid fa-landmark"></i> General Secretary – SKSSF Chapparappadavu Zone</span>
-                <span class="tag"><i class="fa-solid fa-book-quran"></i> SKJM Range Welfare Convener</span>
-            </div>
-        </div>
-
-        <div class="hero-wave">
-            <svg viewBox="0 0 1440 90" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-                <path fill="#f8fafc" d="M0,32L60,42.7C120,53,240,75,360,74.7C480,75,600,53,720,48C840,43,960,53,1080,58.7C1200,64,1320,64,1380,64L1440,64L1440,90L1380,90C1320,90,1200,90,1080,90C960,90,840,90,720,90C600,90,480,90,360,90C240,90,120,90,60,90L0,90Z"></path>
-            </svg>
         </div>
     </header>
 
-    <!-- Main Content Layout -->
-    <main class="container main-shell">
+    <!-- App Viewport Shell -->
+    <main class="container app-shell">
 
-        <!-- Executive Statistics Summary Bar -->
-        <section class="stats-bar fade-in" aria-label="Portfolio highlights">
-            <div class="stat-item">
-                <div class="stat-icon"><i class="fa-solid fa-laptop-code"></i></div>
-                <div class="stat-info">
-                    <strong id="statAppsCount">3+</strong>
-                    <span>Live Applications</span>
-                </div>
-            </div>
-            <div class="stat-divider"></div>
-            <div class="stat-item">
-                <div class="stat-icon"><i class="fa-solid fa-chalkboard-user"></i></div>
-                <div class="stat-info">
-                    <strong>5+ Years</strong>
-                    <span>Academic &amp; Leadership</span>
-                </div>
-            </div>
-            <div class="stat-divider"></div>
-            <div class="stat-item">
-                <div class="stat-icon"><i class="fa-solid fa-shield-halved"></i></div>
-                <div class="stat-info">
-                    <strong>6 Roles</strong>
-                    <span>Executive Positions</span>
-                </div>
-            </div>
-            <div class="stat-divider"></div>
-            <div class="stat-item">
-                <div class="stat-icon"><i class="fa-solid fa-certificate"></i></div>
-                <div class="stat-info">
-                    <strong>Certified</strong>
-                    <span>AI, Therapy &amp; Tech</span>
-                </div>
-            </div>
-        </section>
+        <!-- ================================================================
+             TAB 1: PROFILE
+             ================================================================ -->
+        <section class="app-view active" id="view-profile" data-view="profile" aria-label="Profile">
+            <!-- Executive Profile Header Card -->
+            <div class="profile-hero-card">
+                <div class="hero-bg-overlay"></div>
+                <div class="hero-grid-pattern"></div>
+                <div class="profile-hero-inner">
+                    <div class="profile-frame">
+                        <div class="profile-img-wrapper">
+                            <img src="profile.jpg" alt="Muhsin Mannani" class="profile-img">
+                            <span class="status-indicator" title="Available for Consultation &amp; Projects"></span>
+                        </div>
+                    </div>
 
-        
-                <div class="about-highlights">
-                    <div class="highlight-item">
-                        <i class="fa-solid fa-circle-check"></i>
-                        <span>Application &amp; Full-Stack Web Development</span>
-                    </div>
-                    <div class="highlight-item">
-                        <i class="fa-solid fa-circle-check"></i>
-                        <span>Certified AI Teacher &amp; Educator Trainer</span>
-                    </div>
-                    <div class="highlight-item">
-                        <i class="fa-solid fa-circle-check"></i>
-                        <span>Spiritual Leadership &amp; Teaching</span>
-                    </div>
-                    <div class="highlight-item">
-                        <i class="fa-solid fa-circle-check"></i>
-                        <span>Hypnotherapy &amp; Personal Counseling</span>
-                    </div>
-                    <div class="highlight-item">
-                        <i class="fa-solid fa-circle-check"></i>
-                        <span>Zonal Organizational &amp; Community Leadership</span>
-                    </div>
-                </div>
-            </div>
-        </section>
+                    <div class="profile-hero-info">
+                        <div class="profile-badge">
+                            <i class="fa-solid fa-certificate"></i> Executive Portfolio &bull; Application &amp; Web Developer
+                        </div>
+                        <h1 class="hero-name">Muhsin Mannani</h1>
+                        <h2 class="hero-name-ml">മുഹ്സിൻ മന്നാനി</h2>
 
-        <!-- Roles & Leadership Section -->
-        <section id="roles" class="card section-card fade-in">
-            <div class="section-header">
-                <div class="section-icon"><i class="fa-solid fa-award"></i></div>
-                <div>
-                    <span class="section-eyebrow">Leadership &amp; Governance</span>
-                    <h2>Roles &amp; Leadership / ചുമതലകൾ</h2>
-                    <p class="section-subtitle">Key Executive, Educational &amp; Organizational Responsibilities</p>
-                </div>
-            </div>
-            <div class="grid grid-3">
-                <div class="role-card">
-                    <div class="role-header">
-                        <i class="fa-solid fa-code role-icon"></i>
-                        <span class="role-badge">Technology</span>
-                    </div>
-                    <h3>Application &amp; Web Developer</h3>
-                    <p>Architecting and delivering modern, scalable web applications, management portals, and clean digital experiences.</p>
-                </div>
-                <div class="role-card">
-                    <div class="role-header">
-                        <i class="fa-solid fa-robot role-icon"></i>
-                        <span class="role-badge">AI Education</span>
-                    </div>
-                    <h3>Certified AI Teacher Trainer</h3>
-                    <p>Empowering educators with AI tools, modern digital pedagogy, and smart teaching methodologies.</p>
-                </div>
-                <div class="role-card">
-                    <div class="role-header">
-                        <i class="fa-solid fa-mosque role-icon"></i>
-                        <span class="role-badge">Spiritual Leader</span>
-                    </div>
-                    <h3>Sadar Muallim &amp; Qatheeb</h3>
-                    <p>Providing religious leadership, teaching, Friday sermons, and spiritual guidance to the community.</p>
-                </div>
-                <div class="role-card">
-                    <div class="role-header">
-                        <i class="fa-solid fa-brain role-icon"></i>
-                        <span class="role-badge">Wellness</span>
-                    </div>
-                    <h3>Certified Hypnotist</h3>
-                    <p>Conducting hypnotherapy, mind wellness, stress reduction, and youth motivational counseling.</p>
-                </div>
-                <div class="role-card role-card-executive">
-                    <div class="role-header">
-                        <i class="fa-solid fa-landmark role-icon"></i>
-                        <span class="role-badge role-badge-executive">SKSSF Leadership</span>
-                    </div>
-                    <h3>General Secretary – SKSSF Chapparappadavu Zone</h3>
-                    <p>Directing zonal strategy, organizational administration, youth empowerment, and community initiatives across Chapparappadavu Zone.</p>
-                </div>
-                <div class="role-card">
-                    <div class="role-header">
-                        <i class="fa-solid fa-book-quran role-icon"></i>
-                        <span class="role-badge">Education</span>
-                    </div>
-                    <h3>SKJM Range Welfare Convener</h3>
-                    <p>Coordinating madrasa welfare activities, academic support, teacher welfare, and range operations.</p>
-                </div>
-            </div>
-        </section>
+                        <div class="subtitle-wrapper">
+                            <span id="typed-text"></span><span class="cursor-blink">|</span>
+                        </div>
 
-        <!-- Skills Section -->
-        <section id="skills" class="card section-card fade-in">
-            <div class="section-header">
-                <div class="section-icon"><i class="fa-solid fa-lightbulb"></i></div>
-                <div>
-                    <span class="section-eyebrow">Core Capabilities</span>
-                    <h2>Skills &amp; Expertise / കഴിവുകൾ</h2>
-                    <p class="section-subtitle">Technical Architecture, Training &amp; Leadership Strengths</p>
+                        <div class="profile-hero-actions">
+                            <button type="button" class="btn-hero-primary" data-tab-jump="apps">
+                                <i class="fa-solid fa-layer-group"></i>
+                                <span>Explore My Apps</span>
+                            </button>
+                            <button type="button" class="btn-hero-secondary" data-tab-jump="contact">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span>Contact Me</span>
+                            </button>
+                        </div>
+                    </div>
                 </div>
             </div>
-            <div class="skills-grid">
-                <div class="skill-card">
-                    <div class="skill-icon-bg"><i class="fa-solid fa-laptop-code"></i></div>
-                    <h4>Application &amp; Web Engineering</h4>
-                    <p>Full-Stack Web Apps, Modern UI/UX, REST APIs, Databases, Responsive Frontends</p>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon-bg"><i class="fa-solid fa-robot"></i></div>
-                    <h4>AI &amp; EdTech Training</h4>
-                    <p>AI Tools for Educators, Digital Pedagogy, Smart Classroom Integration &amp; Prompting</p>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon-bg"><i class="fa-solid fa-hands-holding-child"></i></div>
-                    <h4>Hypnotherapy &amp; Therapy</h4>
-                    <p>Subconscious Mind Programming, Stress Relief, Confidence Building</p>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon-bg"><i class="fa-solid fa-chalkboard-user"></i></div>
-                    <h4>Teaching &amp; Pedagogy</h4>
-                    <p>Islamic Education, Public Speaking, Youth Mentorship &amp; Counseling</p>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon-bg"><i class="fa-solid fa-language"></i></div>
-                    <h4>Language &amp; Translation</h4>
-                    <p>Fluent Arabic Comprehension, Malayalam Content Creation &amp; Leadership</p>
-                </div>
-            </div>
-        </section>
 
-        <!-- Featured YouTube Channel Section -->
-        <section class="card youtube-feature-card fade-in">
-            <div class="yt-card-inner">
-                <div class="yt-icon-box">
-                    <i class="fa-brands fa-youtube"></i>
+            <!-- Compact Executive Stats Bar -->
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <div class="stat-icon"><i class="fa-solid fa-laptop-code"></i></div>
+                    <div class="stat-info">
+                        <strong id="statAppsCount">3</strong>
+                        <span>Live Applications</span>
+                    </div>
                 </div>
-                <div class="yt-card-content">
-                    <div class="yt-badge"><i class="fa-solid fa-circle-check"></i> Official YouTube Channel</div>
-                    <h3>Muhsin Mannani Official YouTube Channel</h3>
-                    <p>ഇസ്‌ലാമിക പ്രഭാഷണങ്ങൾ, പഠന ക്ലാസുകൾ, മോട്ടിവേഷണൽ പ്രസംഗങ്ങൾ &amp; സാങ്കേതികവിദ്യ സംബന്ധിച്ച വിഡിയോകൾ കാണാൻ യൂട്യൂബ് ചാനൽ സബ്‌സ്‌ക്രൈബ് ചെയ്യൂ.</p>
-                    <a href="https://youtube.com/@muhsinmannani-s7c?si=1H8YUvj_UIB0LPZX" target="_blank" rel="noopener noreferrer" class="btn-youtube-subscribe">
-                        <i class="fa-brands fa-youtube"></i>
-                        <span>Visit &amp; Subscribe Channel</span>
-                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                    </a>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <div class="stat-icon"><i class="fa-solid fa-chalkboard-user"></i></div>
+                    <div class="stat-info">
+                        <strong>5+ Years</strong>
+                        <span>Academic &amp; Tech</span>
+                    </div>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <div class="stat-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                    <div class="stat-info">
+                        <strong>6 Roles</strong>
+                        <span>Executive Positions</span>
+                    </div>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <div class="stat-icon"><i class="fa-solid fa-certificate"></i></div>
+                    <div class="stat-info">
+                        <strong>Certified</strong>
+                        <span>AI &amp; Hypnotherapy</span>
+                    </div>
                 </div>
             </div>
-        </section>
 
-        <!-- Dynamic Projects & Applications Section -->
-        <section id="projects" class="card section-card fade-in">
-            <div class="section-header projects-section-header">
-                <div class="section-header-main">
-                    <div class="section-icon"><i class="fa-solid fa-diagram-project"></i></div>
+            <!-- About Me -->
+            <section class="card section-card">
+                <div class="section-header">
+                    <div class="section-icon"><i class="fa-solid fa-user-check"></i></div>
                     <div>
-                        <span class="section-eyebrow">Software &amp; Digital Solutions</span>
-                        <h2>Applications &amp; Projects / പ്രൊജക്റ്റുകൾ</h2>
-                        <p class="section-subtitle">Production web applications, portals, and full-stack software built for real-world impact</p>
+                        <span class="section-eyebrow">Executive Biography</span>
+                        <h2>About Me / എന്നെക്കുറിച്ച്</h2>
                     </div>
                 </div>
-                <div class="projects-filter-bar" id="projectFilters" aria-label="Filter applications by category">
-                    <!-- Filter pills injected dynamically from database -->
-                </div>
-            </div>
+                <p class="about-text-ml">
+                    ഞാനൊരു മദ്രസാ അധ്യാപകനും ഒരു മഹല്ലിന്റെ ഖത്തീബും ആണ്. കൂടാതെ സർട്ടിഫൈഡ് AI ടീച്ചർ ട്രെയിനർ, ആപ്ലിക്കേഷൻ &amp; വെബ് ഡെവലപ്പർ, ഹിപ്നോട്ടിസ്റ്റ്, SKSSF
+                    ചപ്പാരപ്പടവ് മേഖല ജനറൽ സെക്രട്ടറി, SKJM ചപ്പാരപ്പടവ് റൈഞ്ച് ക്ഷേമ സമിതി കൺവീണർ എന്നീ ചുമതലകൾ വഹിച്ചു
+                    വരുന്നു. സാങ്കേതികവിദ്യയും അധ്യാപനവും സാമൂഹിക സേവനവും കോർത്തിണക്കി മികവോടെ മുന്നോട്ടു പോകാൻ ആഗ്രഹിക്കുന്നു.
+                </p>
+            </section>
 
-            <div class="projects-grid" id="projectsGrid" aria-live="polite">
-                <div class="projects-loading">
-                    <i class="fa-solid fa-circle-notch fa-spin"></i>
-                    <span>Loading applications from database...</span>
+            <!-- Roles & Leadership -->
+            <section class="card section-card">
+                <div class="section-header">
+                    <div class="section-icon"><i class="fa-solid fa-award"></i></div>
+                    <div>
+                        <span class="section-eyebrow">Leadership &amp; Governance</span>
+                        <h2>Roles &amp; Leadership / ചുമതലകൾ</h2>
+                    </div>
                 </div>
-            </div>
+                <div class="grid grid-3">
+                    <div class="role-card">
+                        <div class="role-header">
+                            <i class="fa-solid fa-code role-icon"></i>
+                            <span class="role-badge">Technology</span>
+                        </div>
+                        <h3>Application &amp; Web Developer</h3>
+                        <p>Architecting modern, scalable web applications, management portals, and responsive user experiences.</p>
+                    </div>
+                    <div class="role-card">
+                        <div class="role-header">
+                            <i class="fa-solid fa-robot role-icon"></i>
+                            <span class="role-badge">AI Education</span>
+                        </div>
+                        <h3>Certified AI Teacher Trainer</h3>
+                        <p>Empowering educators with AI tools, modern digital pedagogy, and smart teaching methodologies.</p>
+                    </div>
+                    <div class="role-card">
+                        <div class="role-header">
+                            <i class="fa-solid fa-mosque role-icon"></i>
+                            <span class="role-badge">Spiritual Leader</span>
+                        </div>
+                        <h3>Sadar Muallim &amp; Qatheeb</h3>
+                        <p>Providing religious leadership, teaching, Friday sermons, and spiritual guidance to the community.</p>
+                    </div>
+                    <div class="role-card">
+                        <div class="role-header">
+                            <i class="fa-solid fa-brain role-icon"></i>
+                            <span class="role-badge">Wellness</span>
+                        </div>
+                        <h3>Certified Hypnotist</h3>
+                        <p>Conducting hypnotherapy, mind wellness, stress reduction, and youth motivational counseling.</p>
+                    </div>
+                    <div class="role-card role-card-executive">
+                        <div class="role-header">
+                            <i class="fa-solid fa-landmark role-icon"></i>
+                            <span class="role-badge role-badge-executive">SKSSF Leadership</span>
+                        </div>
+                        <h3>General Secretary – SKSSF Chapparappadavu Zone</h3>
+                        <p>Directing zonal strategy, organizational administration, youth empowerment, and community initiatives across Chapparappadavu Zone.</p>
+                    </div>
+                    <div class="role-card">
+                        <div class="role-header">
+                            <i class="fa-solid fa-book-quran role-icon"></i>
+                            <span class="role-badge">Education</span>
+                        </div>
+                        <h3>SKJM Range Welfare Convener</h3>
+                        <p>Coordinating madrasa welfare activities, academic support, teacher welfare, and range operations.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Skills & Expertise -->
+            <section class="card section-card">
+                <div class="section-header">
+                    <div class="section-icon"><i class="fa-solid fa-lightbulb"></i></div>
+                    <div>
+                        <span class="section-eyebrow">Core Capabilities</span>
+                        <h2>Skills &amp; Expertise / കഴിവുകൾ</h2>
+                    </div>
+                </div>
+                <div class="skills-grid">
+                    <div class="skill-card">
+                        <div class="skill-icon-bg"><i class="fa-solid fa-laptop-code"></i></div>
+                        <h4>Application &amp; Web Engineering</h4>
+                        <p>Full-Stack Web Apps, Modern UI/UX, REST APIs, Databases, Responsive Frontends</p>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-icon-bg"><i class="fa-solid fa-robot"></i></div>
+                        <h4>AI &amp; EdTech Training</h4>
+                        <p>AI Tools for Educators, Digital Pedagogy, Smart Classroom Integration &amp; Prompting</p>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-icon-bg"><i class="fa-solid fa-hands-holding-child"></i></div>
+                        <h4>Hypnotherapy &amp; Therapy</h4>
+                        <p>Subconscious Mind Programming, Stress Relief, Confidence Building</p>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-icon-bg"><i class="fa-solid fa-chalkboard-user"></i></div>
+                        <h4>Teaching &amp; Pedagogy</h4>
+                        <p>Islamic Education, Public Speaking, Youth Mentorship &amp; Counseling</p>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-icon-bg"><i class="fa-solid fa-language"></i></div>
+                        <h4>Language &amp; Translation</h4>
+                        <p>Fluent Arabic Comprehension, Malayalam Content Creation &amp; Leadership</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Subtle Executive Footer & Admin Entry -->
+            <footer class="app-footer">
+                <p class="footer-copy">&copy; 2026 All Rights Reserved.</p>
+                <button type="button" id="adminEntryBtn" class="footer-admin-trigger" title="Executive Portfolio Admin">
+                    Muhsin Mannani
+                </button>
+            </footer>
         </section>
 
-        <!-- Direct Contact Section -->
-        <section id="contact" class="card section-card fade-in">
-            <div class="section-header">
-                <div class="section-icon"><i class="fa-solid fa-address-book"></i></div>
-                <div>
-                    <span class="section-eyebrow">Direct Channels</span>
-                    <h2>Get In Touch / ബന്ധപ്പെടുക</h2>
-                    <p class="section-subtitle">Direct communication links for instant consultation and project inquiries</p>
-                </div>
+        <!-- ================================================================
+             TAB 2: CONTACT (All Social & Direct Contact Channels in One Place)
+             ================================================================ -->
+        <section class="app-view" id="view-contact" data-view="contact" aria-label="Contact" hidden>
+            <div class="view-page-header">
+                <span class="section-eyebrow">Direct Channels</span>
+                <h1>Contact &amp; Socials / ബന്ധപ്പെടുക</h1>
+                <p>Connect directly via WhatsApp, Call, Telegram, Instagram, YouTube, or Email.</p>
             </div>
 
+            <!-- Direct Contact Grid -->
             <div class="contact-grid">
-                <!-- WhatsApp Card -->
                 <a href="https://wa.me/917559950633" target="_blank" rel="noopener noreferrer" class="contact-card whatsapp-card">
                     <div class="c-icon"><i class="fa-brands fa-whatsapp"></i></div>
                     <div class="c-details">
@@ -377,7 +314,6 @@
                     </div>
                 </a>
 
-                <!-- Phone Call Card -->
                 <a href="tel:+917559950633" class="contact-card phone-card">
                     <div class="c-icon"><i class="fa-solid fa-phone"></i></div>
                     <div class="c-details">
@@ -387,7 +323,6 @@
                     </div>
                 </a>
 
-                <!-- Telegram Card -->
                 <a href="https://t.me/+917559950633" target="_blank" rel="noopener noreferrer" class="contact-card telegram-card">
                     <div class="c-icon"><i class="fa-brands fa-telegram"></i></div>
                     <div class="c-details">
@@ -397,17 +332,15 @@
                     </div>
                 </a>
 
-                <!-- Instagram Card -->
                 <a href="https://www.instagram.com/muhsin_mannani?igsh=MWZlajU5enh2MmtkMg==" target="_blank" rel="noopener noreferrer" class="contact-card instagram-card">
                     <div class="c-icon"><i class="fa-brands fa-instagram"></i></div>
                     <div class="c-details">
-                        <h4>Instagram Profile</h4>
+                        <h4>Instagram</h4>
                         <p>@muhsin_mannani</p>
-                        <span class="c-action">View Instagram <i class="fa-solid fa-chevron-right"></i></span>
+                        <span class="c-action">Follow Profile <i class="fa-solid fa-chevron-right"></i></span>
                     </div>
                 </a>
 
-                <!-- YouTube Card -->
                 <a href="https://youtube.com/@muhsinmannani-s7c?si=1H8YUvj_UIB0LPZX" target="_blank" rel="noopener noreferrer" class="contact-card youtube-card">
                     <div class="c-icon"><i class="fa-brands fa-youtube"></i></div>
                     <div class="c-details">
@@ -417,7 +350,6 @@
                     </div>
                 </a>
 
-                <!-- Email Card -->
                 <a href="mailto:mannanimuhsin@gmail.com" class="contact-card email-card">
                     <div class="c-icon"><i class="fa-solid fa-envelope"></i></div>
                     <div class="c-details">
@@ -427,46 +359,70 @@
                     </div>
                 </a>
             </div>
+
+            <!-- Official YouTube Featured Banner (Included cleanly once inside Contact) -->
+            <section class="card youtube-feature-card">
+                <div class="yt-card-inner">
+                    <div class="yt-icon-box">
+                        <i class="fa-brands fa-youtube"></i>
+                    </div>
+                    <div class="yt-card-content">
+                        <div class="yt-badge"><i class="fa-solid fa-circle-check"></i> Official YouTube Channel</div>
+                        <h3>Muhsin Mannani Official YouTube Channel</h3>
+                        <p>ഇസ്‌ലാമിക പ്രഭാഷണങ്ങൾ, പഠന ക്ലാസുകൾ, മോട്ടിവേഷണൽ പ്രസംഗങ്ങൾ &amp; സാങ്കേതികവിദ്യ സംബന്ധിച്ച വിഡിയോകൾ കാണാൻ യൂട്യൂബ് ചാനൽ സബ്‌സ്‌ക്രൈബ് ചെയ്യൂ.</p>
+                        <a href="https://youtube.com/@muhsinmannani-s7c?si=1H8YUvj_UIB0LPZX" target="_blank" rel="noopener noreferrer" class="btn-youtube-subscribe">
+                            <i class="fa-brands fa-youtube"></i>
+                            <span>Visit &amp; Subscribe Channel</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- ================================================================
+             TAB 3: APPS & WORKS (Dynamic Applications Showcase)
+             ================================================================ -->
+        <section class="app-view" id="view-apps" data-view="apps" aria-label="Applications and Works" hidden>
+            <div class="view-page-header view-page-header-row">
+                <div>
+                    <span class="section-eyebrow">Software &amp; Digital Solutions</span>
+                    <h1>Apps &amp; Works / പ്രൊജക്റ്റുകൾ</h1>
+                    <p>Production web applications, portals, and full-stack digital systems built by Muhsin Mannani.</p>
+                </div>
+            </div>
+
+            <div class="projects-filter-bar" id="projectFilters" aria-label="Filter applications by category">
+                <!-- Filter pills injected dynamically from database -->
+            </div>
+
+            <div class="projects-grid" id="projectsGrid" aria-live="polite">
+                <div class="projects-loading">
+                    <i class="fa-solid fa-circle-notch fa-spin"></i>
+                    <span>Loading applications...</span>
+                </div>
+            </div>
         </section>
     </main>
 
-    <!-- Footer -->
-    <footer>
-        <div class="footer-inner">
-            <div class="footer-brand">
-                <i class="fa-solid fa-user-tie"></i>
-                <span>Muhsin Mannani</span>
-            </div>
-            <div class="footer-nav">
-                <a href="#home">Home</a>
-                <a href="#about">About</a>
-                <a href="#roles">Leadership</a>
-                <a href="#skills">Expertise</a>
-                <a href="#projects">Applications</a>
-                <a href="#contact">Contact</a>
-            </div>
-            <div class="footer-socials">
-                <a href="https://youtube.com/@muhsinmannani-s7c?si=1H8YUvj_UIB0LPZX" target="_blank" rel="noopener noreferrer" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
-                <a href="https://wa.me/917559950633" target="_blank" rel="noopener noreferrer" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
-                <a href="tel:+917559950633" title="Call"><i class="fa-solid fa-phone"></i></a>
-                <a href="https://t.me/+917559950633" target="_blank" rel="noopener noreferrer" title="Telegram"><i class="fa-brands fa-telegram"></i></a>
-                <a href="https://www.instagram.com/muhsin_mannani?igsh=MWZlajU5enh2MmtkMg==" target="_blank" rel="noopener noreferrer" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
-                <a href="mailto:mannanimuhsin@gmail.com" title="Email"><i class="fa-solid fa-envelope"></i></a>
-            </div>
-            <p class="footer-copy">&copy; 2026 All Rights Reserved.</p>
-            <!-- Discreet Executive Admin Entry at the very bottom of the footer -->
-            <div class="footer-bottom-entry">
-                <button type="button" id="adminEntryBtn" class="footer-admin-trigger" title="Executive Portfolio Admin">
-                    Muhsin Mannani
-                </button>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Scroll to top floating button -->
-    <button class="scroll-top" id="scrollTop" aria-label="Scroll to top of page" title="Back to top">
-        <i class="fa-solid fa-chevron-up"></i>
-    </button>
+    <!-- Bottom App Navigation Bar (WhatsApp / Instagram Style) -->
+    <nav class="bottom-nav" id="bottomNav" aria-label="Bottom Navigation">
+        <button type="button" class="bottom-nav-item active" data-tab="profile" aria-current="page">
+            <span class="bottom-nav-icon"><i class="fa-solid fa-user-tie"></i></span>
+            <span class="bottom-nav-label">Profile</span>
+        </button>
+        <button type="button" class="bottom-nav-item" data-tab="contact">
+            <span class="bottom-nav-icon"><i class="fa-solid fa-address-book"></i></span>
+            <span class="bottom-nav-label">Contact</span>
+        </button>
+        <button type="button" class="bottom-nav-item" data-tab="apps">
+            <span class="bottom-nav-icon">
+                <i class="fa-solid fa-layer-group"></i>
+                <span class="bottom-nav-badge" id="navAppsBadge" hidden>0</span>
+            </span>
+            <span class="bottom-nav-label">Apps</span>
+        </button>
+    </nav>
 
     <!-- Public Project Detail Modal -->
     <div class="modal-overlay" id="projectDetailModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">

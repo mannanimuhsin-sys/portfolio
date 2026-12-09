@@ -324,82 +324,75 @@
     typeLoop();
 
     // =========================================================================
-    // Navigation, Scroll Spy & Reveal Animations
+    // 3-Tab App Navigation (Profile / Contact / Apps)
     // =========================================================================
-    const navbar = document.getElementById('navbar');
-    const scrollTopBtn = document.getElementById('scrollTop');
-    const navToggle = document.getElementById('navToggle');
-    const navMenu = document.getElementById('navMenu');
-    const navLinks = Array.from(document.querySelectorAll('.nav-link[data-section]'));
-    const sections = navLinks
-        .map(link => document.getElementById(link.dataset.section))
-        .filter(Boolean);
+    const topbarSubtitle = document.getElementById('topbarSubtitle');
+    const navAppsBadge = document.getElementById('navAppsBadge');
+    const appViews = Array.from(document.querySelectorAll('.app-view[data-view]'));
+    const tabButtons = Array.from(document.querySelectorAll('[data-tab]'));
+    const tabJumpButtons = Array.from(document.querySelectorAll('[data-tab-jump], [data-tab-link]'));
 
-    function handleScroll() {
-        if (navbar) {
-            navbar.classList.toggle('scrolled', window.scrollY > 40);
-        }
-        if (scrollTopBtn) {
-            scrollTopBtn.classList.toggle('visible', window.scrollY > 300);
-        }
+    const TAB_SUBTITLES = {
+        profile: 'Executive Profile',
+        contact: 'Direct Contact & Socials',
+        apps: 'Applications & Works'
+    };
 
-        const scrollPos = window.scrollY + 130;
-        let currentSectionId = '';
-        for (const sec of sections) {
-            if (sec.offsetTop <= scrollPos) {
-                currentSectionId = sec.id;
-            }
-        }
-        navLinks.forEach(link => {
-            link.classList.toggle('active', link.dataset.section === currentSectionId);
-        });
-    }
+    function switchAppTab(tabName, updateHash = true) {
+        const targetTab = TAB_SUBTITLES[tabName] ? tabName : 'profile';
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-
-    if (navToggle && navMenu) {
-        navToggle.addEventListener('click', () => {
-            const isOpen = navMenu.classList.toggle('open');
-            navToggle.setAttribute('aria-expanded', String(isOpen));
+        appViews.forEach(view => {
+            const isMatch = view.dataset.view === targetTab;
+            view.hidden = !isMatch;
+            view.classList.toggle('active', isMatch);
         });
 
-        document.querySelectorAll('.nav-link').forEach(link => {
-            link.addEventListener('click', () => {
-                navMenu.classList.remove('open');
-                navToggle.setAttribute('aria-expanded', 'false');
-            });
-        });
-    }
-
-    if (scrollTopBtn) {
-        scrollTopBtn.addEventListener('click', () => {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-    }
-
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
+        tabButtons.forEach(btn => {
+            const isMatch = btn.dataset.tab === targetTab;
+            btn.classList.toggle('active', isMatch);
+            if (isMatch) {
+                btn.setAttribute('aria-current', 'page');
+            } else {
+                btn.removeAttribute('aria-current');
             }
         });
-    }, { threshold: 0.08 });
 
-    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+        if (topbarSubtitle) {
+            topbarSubtitle.textContent = TAB_SUBTITLES[targetTab];
+        }
 
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            const targetId = this.getAttribute('href');
-            if (targetId && targetId !== '#' && targetId.length > 1) {
-                const target = document.querySelector(targetId);
-                if (target) {
-                    e.preventDefault();
-                    target.scrollIntoView({ behavior: 'smooth' });
-                }
+        if (updateHash && window.location.hash !== `#${targetTab}`) {
+            history.replaceState(null, '', `#${targetTab}`);
+        }
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    tabButtons.forEach(btn => {
+        btn.addEventListener('click', () => switchAppTab(btn.dataset.tab));
+    });
+
+    tabJumpButtons.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            const target = btn.dataset.tabJump || btn.dataset.tabLink;
+            if (target) {
+                e.preventDefault();
+                switchAppTab(target);
             }
         });
     });
+
+    window.addEventListener('hashchange', () => {
+        const hashTab = window.location.hash.replace('#', '').trim();
+        if (TAB_SUBTITLES[hashTab]) {
+            switchAppTab(hashTab, false);
+        }
+    });
+
+    const initialHashTab = window.location.hash.replace('#', '').trim();
+    if (TAB_SUBTITLES[initialHashTab]) {
+        switchAppTab(initialHashTab, false);
+    }
 
     // =========================================================================
     // Dynamic Portfolio Projects & Details Modal
@@ -619,6 +612,10 @@
             publicProjects = await client.listPublicProjects();
             if (statAppsCount) {
                 statAppsCount.textContent = String(publicProjects.length);
+            }
+            if (navAppsBadge) {
+                navAppsBadge.textContent = String(publicProjects.length);
+                navAppsBadge.hidden = publicProjects.length === 0;
             }
             if (activeFilter !== 'all' && activeFilter !== '__featured__' && !publicProjects.some(p => p.category === activeFilter)) {
                 activeFilter = 'all';
