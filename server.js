@@ -216,7 +216,7 @@ function isSafeUrlOrPath(value) {
     if (!value) return true;
     const v = String(value).trim();
     if (!v) return true;
-    if (v.startsWith('/uploads/') || v.startsWith('uploads/')) return true;
+    if (v.startsWith('/uploads/') || v.startsWith('uploads/') || v.startsWith('/assets/') || v.startsWith('assets/')) return true;
     try {
         const parsed = new URL(v);
         return parsed.protocol === 'http:' || parsed.protocol === 'https:';
@@ -532,6 +532,19 @@ const server = http.createServer(async (req, res) => {
                 return;
             }
             const filePath = path.join(UPLOADS_DIR, filename);
+            serveStaticFile(res, filePath, 'public, max-age=604800');
+            return;
+        }
+
+        // Serve tracked portfolio assets safely
+        if (req.method === 'GET' && pathname.startsWith('/assets/')) {
+            const filename = pathname.slice('/assets/'.length);
+            if (!/^[a-zA-Z0-9._-]+$/.test(filename)) {
+                res.statusCode = 400;
+                res.end('Invalid filename');
+                return;
+            }
+            const filePath = path.join(ROOT_DIR, 'assets', filename);
             serveStaticFile(res, filePath, 'public, max-age=604800');
             return;
         }

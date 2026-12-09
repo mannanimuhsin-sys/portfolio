@@ -261,6 +261,9 @@
         if (trimmed.startsWith('/uploads/') || trimmed.startsWith('uploads/')) {
             return trimmed.startsWith('/') ? trimmed : `/${trimmed}`;
         }
+        if (trimmed.startsWith('/assets/') || trimmed.startsWith('assets/')) {
+            return trimmed.replace(/^\/+/, '');
+        }
         if (/^data:image\/(png|jpeg|jpg|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(trimmed)) {
             return trimmed;
         }

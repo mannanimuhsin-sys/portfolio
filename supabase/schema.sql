@@ -66,6 +66,16 @@ SELECT * FROM (
         '["Python","Django","SQLite/PostgreSQL"]'::jsonb,
         '', '', 'published', TRUE, 3,
         'amber', 'fa-solid fa-book-bookmark'
+    ),
+    (
+        'മുഹമ്മദ് സഅദി വളാഞ്ചേരി',
+        'Official Website of Muhammad Sa’adi Valanchery',
+        'ശൈഖുനാ ഉസ്താദ് മുഹമ്മദ് സഅദി വളാഞ്ചേരിയുടെ വ്യക്തിവിവരങ്ങൾ, ജീവചരിത്രം, ഫോട്ടോ ഗാലറി, ദർസ് വിവരങ്ങൾ, ഹിഫ്ളുൽ ഖുർആൻ കോളേജ്, ഇസ്‌ലാമിക ക്ലാസുകൾ എന്നിവ ഒരൊറ്റ ഡിജിറ്റൽ പ്ലാറ്റ്‌ഫോമിൽ ലഭ്യമാക്കുന്നതിനായി രൂപകൽപ്പന ചെയ്ത് വികസിപ്പിച്ച വെബ്സൈറ്റ്. വിവരങ്ങൾ ക്രമീകരിക്കാനും പുതുക്കാനും സഹായിക്കുന്ന അഡ്മിൻ പാനലും ഇതിന്റെ പ്രത്യേകതയാണ്.',
+        E'ജീവചരിത്രവും വ്യക്തിവിവരങ്ങളും\nഫോട്ടോ ഗാലറി\nദർസ് വിവരങ്ങൾ\nഹിഫ്ളുൽ ഖുർആൻ കോളേജ് വിഭാഗം\nഇസ്‌ലാമിക ക്ലാസുകളും വീഡിയോകളും\nഅഡ്മിൻ പാനൽ വഴി ഉള്ളടക്കം നിയന്ത്രിക്കാനുള്ള സൗകര്യം\nമൊബൈൽ ഫോണുകൾക്ക് അനുയോജ്യമായ രൂപകൽപ്പന',
+        'assets/saadi-valanchery-logo.jpg', '', 'Official Website',
+        '["Official Website","Admin Panel","Mobile Responsive","Vercel"]'::jsonb,
+        'https://muhammed-sa-adi-lqpc.vercel.app', '', 'published', TRUE, 4,
+        'emerald', 'fa-solid fa-mosque'
     )
 ) AS seed_data(
     name, heading, short_description, full_description,
@@ -96,6 +106,26 @@ SELECT
     'indigo', 'fa-solid fa-trophy'
 WHERE NOT EXISTS (
     SELECT 1 FROM public.portfolio_projects WHERE name = 'FESTIVA'
+);
+
+-- Ensure Official Website of Muhammad Sa’adi Valanchery exists if table was already seeded
+INSERT INTO public.portfolio_projects (
+    name, heading, short_description, full_description,
+    logo_url, cover_image, category, technologies,
+    live_url, github_url, status, is_featured, display_order,
+    banner_theme, banner_icon
+)
+SELECT
+    'മുഹമ്മദ് സഅദി വളാഞ്ചേരി',
+    'Official Website of Muhammad Sa’adi Valanchery',
+    'ശൈഖുനാ ഉസ്താദ് മുഹമ്മദ് സഅദി വളാഞ്ചേരിയുടെ വ്യക്തിവിവരങ്ങൾ, ജീവചരിത്രം, ഫോട്ടോ ഗാലറി, ദർസ് വിവരങ്ങൾ, ഹിഫ്ളുൽ ഖുർആൻ കോളേജ്, ഇസ്‌ലാമിക ക്ലാസുകൾ എന്നിവ ഒരൊറ്റ ഡിജിറ്റൽ പ്ലാറ്റ്‌ഫോമിൽ ലഭ്യമാക്കുന്നതിനായി രൂപകൽപ്പന ചെയ്ത് വികസിപ്പിച്ച വെബ്സൈറ്റ്. വിവരങ്ങൾ ക്രമീകരിക്കാനും പുതുക്കാനും സഹായിക്കുന്ന അഡ്മിൻ പാനലും ഇതിന്റെ പ്രത്യേകതയാണ്.',
+    E'ജീവചരിത്രവും വ്യക്തിവിവരങ്ങളും\nഫോട്ടോ ഗാലറി\nദർസ് വിവരങ്ങൾ\nഹിഫ്ളുൽ ഖുർആൻ കോളേജ് വിഭാഗം\nഇസ്‌ലാമിക ക്ലാസുകളും വീഡിയോകളും\nഅഡ്മിൻ പാനൽ വഴി ഉള്ളടക്കം നിയന്ത്രിക്കാനുള്ള സൗകര്യം\nമൊബൈൽ ഫോണുകൾക്ക് അനുയോജ്യമായ രൂപകൽപ്പന',
+    'assets/saadi-valanchery-logo.jpg', '', 'Official Website',
+    '["Official Website","Admin Panel","Mobile Responsive","Vercel"]'::jsonb,
+    'https://muhammed-sa-adi-lqpc.vercel.app', '', 'published', TRUE, 4,
+    'emerald', 'fa-solid fa-mosque'
+WHERE NOT EXISTS (
+    SELECT 1 FROM public.portfolio_projects WHERE live_url = 'https://muhammed-sa-adi-lqpc.vercel.app'
 );
 
 -- Row Level Security: Public can only read published projects
