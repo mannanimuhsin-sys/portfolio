@@ -28,7 +28,7 @@ CREATE TABLE IF NOT EXISTS public.portfolio_projects (
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
--- Seed existing 3 portfolio applications if table is empty
+-- Seed portfolio applications if table is empty (FESTIVA replaces MILAD FEST Portal)
 INSERT INTO public.portfolio_projects (
     name, heading, short_description, full_description,
     logo_url, cover_image, category, technologies,
@@ -38,44 +38,34 @@ INSERT INTO public.portfolio_projects (
 SELECT * FROM (
     VALUES
     (
+        'FESTIVA',
+        'Smart Fest Management Platform',
+        'വിദ്യാർത്ഥികളുടെ മത്സരങ്ങൾ, ടീമുകൾ, പ്രോഗ്രാമുകൾ, ലൈവ് റിസൾട്ടുകൾ, സ്കോർബോർഡ്, പോസ്റ്ററുകൾ, ചാമ്പ്യൻഷിപ്പ് എന്നിവ നിയന്ത്രിക്കാനും പ്രസിദ്ധീകരിക്കാനുമുള്ള സമ്പൂർണ ഫെസ്റ്റ് മാനേജ്മെന്റ് പ്ലാറ്റ്ഫോം.',
+        E'പ്രോഗ്രാം മാനേജ്മെന്റ്\nവിദ്യാർത്ഥികളുടെ റിസൾട്ടുകൾ\nടീം മാനേജ്മെന്റ്\nലൈവ് സ്കോർബോർഡ്\nപോസ്റ്റർ പ്രസിദ്ധീകരണം\nചാമ്പ്യൻഷിപ്പ് പോയിന്റുകളും റാങ്കിങ്ങും',
+        '', '', 'Fest Management',
+        '["Web App","Live Scoreboard","Team Rankings","Vercel"]'::jsonb,
+        'https://festiva-muhsin.vercel.app/', '', 'published', TRUE, 1,
+        'indigo', 'fa-solid fa-trophy'
+    ),
+    (
         'Madrasa Management System',
-        'Digital Academic & Attendance Administration',
-        'A comprehensive digital system designed for managing madrasa student records, attendance tracking, academic results, and administrative workflows.',
-        'A tailored web application built specifically for Madrasa institutions to streamline day-to-day academic administration. Features structured student record management, daily attendance tracking, exam result publishing, class organization, and responsive mobile access for teachers and administrators.',
+        'Digital Madrasa Administration',
+        'മദ്രസാ വിദ്യാർത്ഥികളുടെ വിവരങ്ങൾ, ഹാജർ, പരീക്ഷാ ഫലങ്ങൾ, അഡ്മിനിസ്ട്രേഷൻ എന്നിവ ഡിജിറ്റലായി കൈകാര്യം ചെയ്യാനുള്ള സമ്പൂർണ വെബ് ആപ്ലിക്കേഷൻ.',
+        E'വിദ്യാർത്ഥികളുടെ പ്രൊഫൈലും രജിസ്ട്രേഷനും\nദൈനംദിന ഹാജർ (Attendance) ട്രാക്കിംഗ്\nപരീക്ഷാ ഫലങ്ങളും മാർക്ക് ലിസ്റ്റും\nക്ലാസ്, ഡിവിഷൻ മാനേജ്മെന്റ്\nമൊബൈലിലും കമ്പ്യൂട്ടറിലും എളുപ്പത്തിൽ ഉപയോഗിക്കാം',
         '', '', 'Web Application',
         '["HTML5","CSS3","JavaScript","Web App"]'::jsonb,
-        'https://mannanimuhsin-sys.github.io/madrasa/', '', 'published', TRUE, 1,
+        'https://mannanimuhsin-sys.github.io/madrasa/', '', 'published', TRUE, 2,
         'emerald', 'fa-solid fa-school-flag'
     ),
     (
-        'MILAD FEST Portal',
-        'Cultural Event Scheduling & Live Scoring Platform',
-        'An interactive digital application for managing Milad Fest cultural competitions, live event scheduling, score calculation, and notifications.',
-        'An interactive web portal engineered for cultural festivals and Madrasa competitions. Supports multi-category event scheduling, automated point and grade tallying, participant tracking, real-time leaderboard updates, and instant public result announcements hosted on Vercel.',
-        '', '', 'Event Management',
-        '["Interactive App","Web Portal","Vercel"]'::jsonb,
-        'https://milad-un-nabi.vercel.app/', '', 'published', TRUE, 2,
-        'blue', 'fa-solid fa-star-and-crescent'
-    ),
-    (
         'Digital Library Management System',
-        'Full-Stack Inventory & Borrowing Automation',
-        'A full-featured digital library platform featuring automated book inventory control, borrowing approvals, member registration, and search filters.',
-        'An enterprise-grade Python and Django library administration platform designed for educational institutions. Includes ISBN/catalog indexing, automated circulation and due-date tracking, member approval workflows, role-based access, and relational SQLite/PostgreSQL persistence.',
-        '', '', 'Python / Django',
+        'Smart Book Inventory & Circulation',
+        'ലൈബ്രറിയിലെ പുസ്തകങ്ങളുടെ സ്റ്റോക്ക്, പുസ്തകം എടുക്കലും തിരികെ നൽകലും, അംഗങ്ങളുടെ രജിസ്ട്രേഷൻ എന്നിവ എളുപ്പത്തിൽ നിയന്ത്രിക്കാനുള്ള ഡിജിറ്റൽ പ്ലാറ്റ്ഫോം.',
+        E'പുസ്തകങ്ങളുടെ കാറ്റലോഗും സ്റ്റോക്ക് നിയന്ത്രണവും\nപുസ്തകം ഇഷ്യൂ & റിട്ടേൺ അപ്രൂവലുകൾ\nഅംഗങ്ങളുടെ രജിസ്ട്രേഷനും പ്രൊഫൈലും\nവേഗത്തിലുള്ള പുസ്തക തിരയൽ (Search & Filters)\nPython Django & Database സുരക്ഷിത ബാക്കെൻഡ്',
+        '', '', 'Library System',
         '["Python","Django","SQLite/PostgreSQL"]'::jsonb,
         '', '', 'published', TRUE, 3,
         'amber', 'fa-solid fa-book-bookmark'
-    ),
-    (
-        'FESTIVA',
-        'FESTIVA – Smart Fest Management Platform',
-        'A comprehensive web-based festival management platform to digitally organize educational festivals, programs, teams, live scoreboards, posters, and championship standings.',
-        E'FESTIVA is a comprehensive, professional web-based festival management platform designed to digitally organize and manage educational festivals, competitions, and institutional events.\n\nIt provides a centralized platform for students, teachers, parents, and the public to access festival schedules and published results online.\n\nKey Features:\n• Program Management: Organize and categorize competition programs and track program-wise results.\n• Student Management: Manage participating students, individual achievements, and student-wise results.\n• Team Management: Create and manage teams, monitor performance, and display team-wise scores and rankings.\n• Live Results & Scoreboard: Publish real-time competition results with student-wise, team-wise, and program-wise scores.\n• Poster Management: Upload and publish official festival posters, announcements, and event updates.\n• Championship Section: Track overall championship points, leading teams, and live championship standings.',
-        '', '', 'Fest Management',
-        '["Live Scoreboard","Team Rankings","Program & Poster Mgmt","Vercel"]'::jsonb,
-        'https://festiva-muhsin.vercel.app/', '', 'published', TRUE, 4,
-        'indigo', 'fa-solid fa-trophy'
     )
 ) AS seed_data(
     name, heading, short_description, full_description,
@@ -85,7 +75,10 @@ SELECT * FROM (
 )
 WHERE NOT EXISTS (SELECT 1 FROM public.portfolio_projects);
 
--- Also ensure FESTIVA is added if portfolio_projects was already seeded earlier
+-- Remove legacy MILAD FEST Portal duplicate if present
+DELETE FROM public.portfolio_projects WHERE name = 'MILAD FEST Portal';
+
+-- Also ensure FESTIVA exists with latest Malayalam details if table was already seeded
 INSERT INTO public.portfolio_projects (
     name, heading, short_description, full_description,
     logo_url, cover_image, category, technologies,
@@ -94,12 +87,12 @@ INSERT INTO public.portfolio_projects (
 )
 SELECT
     'FESTIVA',
-    'FESTIVA – Smart Fest Management Platform',
-    'A comprehensive web-based festival management platform to digitally organize educational festivals, programs, teams, live scoreboards, posters, and championship standings.',
-    E'FESTIVA is a comprehensive, professional web-based festival management platform designed to digitally organize and manage educational festivals, competitions, and institutional events.\n\nIt provides a centralized platform for students, teachers, parents, and the public to access festival schedules and published results online.\n\nKey Features:\n• Program Management: Organize and categorize competition programs and track program-wise results.\n• Student Management: Manage participating students, individual achievements, and student-wise results.\n• Team Management: Create and manage teams, monitor performance, and display team-wise scores and rankings.\n• Live Results & Scoreboard: Publish real-time competition results with student-wise, team-wise, and program-wise scores.\n• Poster Management: Upload and publish official festival posters, announcements, and event updates.\n• Championship Section: Track overall championship points, leading teams, and live championship standings.',
+    'Smart Fest Management Platform',
+    'വിദ്യാർത്ഥികളുടെ മത്സരങ്ങൾ, ടീമുകൾ, പ്രോഗ്രാമുകൾ, ലൈവ് റിസൾട്ടുകൾ, സ്കോർബോർഡ്, പോസ്റ്ററുകൾ, ചാമ്പ്യൻഷിപ്പ് എന്നിവ നിയന്ത്രിക്കാനും പ്രസിദ്ധീകരിക്കാനുമുള്ള സമ്പൂർണ ഫെസ്റ്റ് മാനേജ്മെന്റ് പ്ലാറ്റ്ഫോം.',
+    E'പ്രോഗ്രാം മാനേജ്മെന്റ്\nവിദ്യാർത്ഥികളുടെ റിസൾട്ടുകൾ\nടീം മാനേജ്മെന്റ്\nലൈവ് സ്കോർബോർഡ്\nപോസ്റ്റർ പ്രസിദ്ധീകരണം\nചാമ്പ്യൻഷിപ്പ് പോയിന്റുകളും റാങ്കിങ്ങും',
     '', '', 'Fest Management',
-    '["Live Scoreboard","Team Rankings","Program & Poster Mgmt","Vercel"]'::jsonb,
-    'https://festiva-muhsin.vercel.app/', '', 'published', TRUE, 4,
+    '["Web App","Live Scoreboard","Team Rankings","Vercel"]'::jsonb,
+    'https://festiva-muhsin.vercel.app/', '', 'published', TRUE, 1,
     'indigo', 'fa-solid fa-trophy'
 WHERE NOT EXISTS (
     SELECT 1 FROM public.portfolio_projects WHERE name = 'FESTIVA'

@@ -107,10 +107,40 @@ function seedInitialProjectsIfEmpty() {
 
     const initialProjects = [
         {
+            name: 'FESTIVA',
+            heading: 'Smart Fest Management Platform',
+            short_description: 'വിദ്യാർത്ഥികളുടെ മത്സരങ്ങൾ, ടീമുകൾ, പ്രോഗ്രാമുകൾ, ലൈവ് റിസൾട്ടുകൾ, സ്കോർബോർഡ്, പോസ്റ്ററുകൾ, ചാമ്പ്യൻഷിപ്പ് എന്നിവ നിയന്ത്രിക്കാനും പ്രസിദ്ധീകരിക്കാനുമുള്ള സമ്പൂർണ ഫെസ്റ്റ് മാനേജ്മെന്റ് പ്ലാറ്റ്ഫോം.',
+            full_description: [
+                'പ്രോഗ്രാം മാനേജ്മെന്റ്',
+                'വിദ്യാർത്ഥികളുടെ റിസൾട്ടുകൾ',
+                'ടീം മാനേജ്മെന്റ്',
+                'ലൈവ് സ്കോർബോർഡ്',
+                'പോസ്റ്റർ പ്രസിദ്ധീകരണം',
+                'ചാമ്പ്യൻഷിപ്പ് പോയിന്റുകളും റാങ്കിങ്ങും'
+            ].join('\n'),
+            logo_url: '',
+            cover_image: '',
+            category: 'Fest Management',
+            technologies: ['Web App', 'Live Scoreboard', 'Team Rankings', 'Vercel'],
+            live_url: 'https://festiva-muhsin.vercel.app/',
+            github_url: '',
+            status: 'published',
+            is_featured: 1,
+            display_order: 1,
+            banner_theme: 'indigo',
+            banner_icon: 'fa-solid fa-trophy'
+        },
+        {
             name: 'Madrasa Management System',
-            heading: 'Digital Academic & Attendance Administration',
-            short_description: 'A comprehensive digital system designed for managing madrasa student records, attendance tracking, academic results, and administrative workflows.',
-            full_description: 'A tailored web application built specifically for Madrasa institutions to streamline day-to-day academic administration. Features structured student record management, daily attendance tracking, exam result publishing, class organization, and responsive mobile access for teachers and administrators.',
+            heading: 'Digital Madrasa Administration',
+            short_description: 'മദ്രസാ വിദ്യാർത്ഥികളുടെ വിവരങ്ങൾ, ഹാജർ, പരീക്ഷാ ഫലങ്ങൾ, അഡ്മിനിസ്ട്രേഷൻ എന്നിവ ഡിജിറ്റലായി കൈകാര്യം ചെയ്യാനുള്ള സമ്പൂർണ വെബ് ആപ്ലിക്കേഷൻ.',
+            full_description: [
+                'വിദ്യാർത്ഥികളുടെ പ്രൊഫൈലും രജിസ്ട്രേഷനും',
+                'ദൈനംദിന ഹാജർ (Attendance) ട്രാക്കിംഗ്',
+                'പരീക്ഷാ ഫലങ്ങളും മാർക്ക് ലിസ്റ്റും',
+                'ക്ലാസ്, ഡിവിഷൻ മാനേജ്മെന്റ്',
+                'മൊബൈലിലും കമ്പ്യൂട്ടറിലും എളുപ്പത്തിൽ ഉപയോഗിക്കാം'
+            ].join('\n'),
             logo_url: '',
             cover_image: '',
             category: 'Web Application',
@@ -119,35 +149,24 @@ function seedInitialProjectsIfEmpty() {
             github_url: '',
             status: 'published',
             is_featured: 1,
-            display_order: 1,
+            display_order: 2,
             banner_theme: 'emerald',
             banner_icon: 'fa-solid fa-school-flag'
         },
         {
-            name: 'MILAD FEST Portal',
-            heading: 'Cultural Event Scheduling & Live Scoring Platform',
-            short_description: 'An interactive digital application for managing Milad Fest cultural competitions, live event scheduling, score calculation, and notifications.',
-            full_description: 'An interactive web portal engineered for cultural festivals and Madrasa competitions. Supports multi-category event scheduling, automated point and grade tallying, participant tracking, real-time leaderboard updates, and instant public result announcements hosted on Vercel.',
-            logo_url: '',
-            cover_image: '',
-            category: 'Event Management',
-            technologies: ['Interactive App', 'Web Portal', 'Vercel'],
-            live_url: 'https://milad-un-nabi.vercel.app/',
-            github_url: '',
-            status: 'published',
-            is_featured: 1,
-            display_order: 2,
-            banner_theme: 'blue',
-            banner_icon: 'fa-solid fa-star-and-crescent'
-        },
-        {
             name: 'Digital Library Management System',
-            heading: 'Full-Stack Inventory & Borrowing Automation',
-            short_description: 'A full-featured digital library platform featuring automated book inventory control, borrowing approvals, member registration, and search filters.',
-            full_description: 'An enterprise-grade Python and Django library administration platform designed for educational institutions. Includes ISBN/catalog indexing, automated circulation and due-date tracking, member approval workflows, role-based access, and relational SQLite/PostgreSQL persistence.',
+            heading: 'Smart Book Inventory & Circulation',
+            short_description: 'ലൈബ്രറിയിലെ പുസ്തകങ്ങളുടെ സ്റ്റോക്ക്, പുസ്തകം എടുക്കലും തിരികെ നൽകലും, അംഗങ്ങളുടെ രജിസ്ട്രേഷൻ എന്നിവ എളുപ്പത്തിൽ നിയന്ത്രിക്കാനുള്ള ഡിജിറ്റൽ പ്ലാറ്റ്ഫോം.',
+            full_description: [
+                'പുസ്തകങ്ങളുടെ കാറ്റലോഗും സ്റ്റോക്ക് നിയന്ത്രണവും',
+                'പുസ്തകം ഇഷ്യൂ & റിട്ടേൺ അപ്രൂവലുകൾ',
+                'അംഗങ്ങളുടെ രജിസ്ട്രേഷനും പ്രൊഫൈലും',
+                'വേഗത്തിലുള്ള പുസ്തക തിരയൽ (Search & Filters)',
+                'Python Django & Database സുരക്ഷിത ബാക്കെൻഡ്'
+            ].join('\n'),
             logo_url: '',
             cover_image: '',
-            category: 'Python / Django',
+            category: 'Library System',
             technologies: ['Python', 'Django', 'SQLite/PostgreSQL'],
             live_url: '',
             github_url: '',
@@ -156,23 +175,6 @@ function seedInitialProjectsIfEmpty() {
             display_order: 3,
             banner_theme: 'amber',
             banner_icon: 'fa-solid fa-book-bookmark'
-        },
-        {
-            name: 'FESTIVA',
-            heading: 'FESTIVA – Smart Fest Management Platform',
-            short_description: 'A comprehensive web-based festival management platform to digitally organize educational festivals, programs, teams, live scoreboards, posters, and championship standings.',
-            full_description: 'FESTIVA is a comprehensive, professional web-based festival management platform designed to digitally organize and manage educational festivals, competitions, and institutional events.\n\nIt provides a centralized platform for students, teachers, parents, and the public to access festival schedules and published results online.\n\nKey Features:\n• Program Management: Organize and categorize competition programs and track program-wise results.\n• Student Management: Manage participating students, individual achievements, and student-wise results.\n• Team Management: Create and manage teams, monitor performance, and display team-wise scores and rankings.\n• Live Results & Scoreboard: Publish real-time competition results with student-wise, team-wise, and program-wise scores.\n• Poster Management: Upload and publish official festival posters, announcements, and event updates.\n• Championship Section: Track overall championship points, leading teams, and live championship standings.',
-            logo_url: '',
-            cover_image: '',
-            category: 'Fest Management',
-            technologies: ['Live Scoreboard', 'Team Rankings', 'Program & Poster Mgmt', 'Vercel'],
-            live_url: 'https://festiva-muhsin.vercel.app/',
-            github_url: '',
-            status: 'published',
-            is_featured: 1,
-            display_order: 4,
-            banner_theme: 'indigo',
-            banner_icon: 'fa-solid fa-trophy'
         }
     ];
 

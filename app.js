@@ -476,69 +476,39 @@
         }
 
         projectsGrid.innerHTML = filtered.map(project => {
-            const coverUrl = sanitizeUrl(project.cover_image);
             const logoUrl = sanitizeUrl(project.logo_url);
-            const liveUrl = sanitizeUrl(project.live_url);
-            const githubUrl = sanitizeUrl(project.github_url);
             const iconClass = sanitizeIconClass(project.banner_icon);
             const themeClass = getThemeClass(project.banner_theme);
-            const techs = Array.isArray(project.technologies) ? project.technologies : [];
 
             return `
-                <article class="project-card${project.is_featured ? ' is-featured' : ''}" data-project-id="${project.id}">
-                    <div class="project-banner project-card-clickable ${coverUrl ? 'has-cover' : themeClass}" data-open-profile="${project.id}">
-                        ${coverUrl ? `<img src="${escapeHtml(coverUrl)}" alt="${escapeHtml(project.name)} cover" class="project-cover-img" loading="lazy">` : ''}
-                        <div class="project-banner-scrim"></div>
-                        <div class="project-banner-top">
-                            ${project.is_featured ? `<span class="project-featured-badge"><i class="fa-solid fa-star"></i> Featured</span>` : ''}
-                            <span class="project-type-badge">${escapeHtml(project.category || 'Application')}</span>
-                        </div>
-                        <div class="project-logo-wrap">
-                            ${logoUrl
-                                ? `<img src="${escapeHtml(logoUrl)}" alt="${escapeHtml(project.name)} logo" loading="lazy">`
-                                : `<i class="${escapeHtml(iconClass)}"></i>`
-                            }
-                        </div>
+                <button type="button" class="app-icon-tile" data-project-id="${project.id}" aria-label="${escapeHtml(project.name)} - ${escapeHtml(project.category || 'Application')}">
+                    <div class="app-icon-squircle ${logoUrl ? 'has-logo' : themeClass}">
+                        ${logoUrl
+                            ? `<img src="${escapeHtml(logoUrl)}" alt="${escapeHtml(project.name)} logo" loading="lazy">`
+                            : `<i class="${escapeHtml(iconClass)}"></i>`
+                        }
                     </div>
-                    <div class="project-body">
-                        <h3 class="project-card-clickable" data-open-profile="${project.id}">${escapeHtml(project.name)}</h3>
-                        ${project.heading ? `<div class="project-heading-sub">${escapeHtml(project.heading)}</div>` : ''}
-                        <p class="project-desc">${escapeHtml(project.short_description || project.full_description || '')}</p>
-                        ${techs.length > 0 ? `
-                            <div class="project-tech">
-                                ${techs.map(t => `<span>${escapeHtml(t)}</span>`).join('')}
-                            </div>
-                        ` : ''}
-                        <div class="project-footer">
-                            ${liveUrl ? `
-                                <a href="${escapeHtml(liveUrl)}" target="_blank" rel="noopener noreferrer" class="btn-project-link">
-                                    <span>Live Demo</span>
-                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                                </a>
-                            ` : ''}
-                            ${githubUrl ? `
-                                <a href="${escapeHtml(githubUrl)}" target="_blank" rel="noopener noreferrer" class="btn-project-secondary" title="View source on GitHub">
-                                    <i class="fa-brands fa-github"></i>
-                                    <span>GitHub</span>
-                                </a>
-                            ` : ''}
-                            <button type="button" class="btn-project-secondary btn-view-details" data-project-id="${project.id}">
-                                <i class="fa-solid fa-id-card"></i>
-                                <span>View Project</span>
-                            </button>
-                        </div>
-                    </div>
-                </article>
+                    <span class="app-icon-name">${escapeHtml(project.name)}</span>
+                    <span class="app-icon-category">${escapeHtml(project.category || 'App')}</span>
+                </button>
             `;
         }).join('');
 
-        projectsGrid.querySelectorAll('.btn-view-details, [data-open-profile]').forEach(el => {
-            el.addEventListener('click', () => {
-                const id = Number(el.dataset.projectId || el.dataset.openProfile);
+        projectsGrid.querySelectorAll('.app-icon-tile').forEach(tile => {
+            tile.addEventListener('click', () => {
+                const id = Number(tile.dataset.projectId);
                 const project = publicProjects.find(p => p.id === id);
                 if (project) openProjectDetailModal(project);
             });
         });
+    }
+
+    function parseFeatureLines(rawText) {
+        if (!rawText) return [];
+        return String(rawText)
+            .split(/\r?\n/)
+            .map(line => line.replace(/^\s*[*•-]\s*/, '').trim())
+            .filter(Boolean);
     }
 
     function openProjectDetailModal(project) {
@@ -549,7 +519,8 @@
         const githubUrl = sanitizeUrl(project.github_url);
         const iconClass = sanitizeIconClass(project.banner_icon);
         const themeClass = getThemeClass(project.banner_theme);
-        const techs = Array.isArray(project.technologies) ? project.technologies : [];
+        const features = parseFeatureLines(project.full_description);
+        const descriptionText = project.short_description || (!features.length ? '' : '');
 
         detailModalContent.innerHTML = `
             <div class="detail-hero ${coverUrl ? 'has-cover' : themeClass}">
@@ -564,7 +535,6 @@
                     </div>
                     <div>
                         <div class="detail-meta-badges">
-                            ${project.is_featured ? `<span class="project-featured-badge"><i class="fa-solid fa-star"></i> Featured</span>` : ''}
                             <span class="project-type-badge">${escapeHtml(project.category || 'Application')}</span>
                         </div>
                         <h3 id="detailModalTitle">${escapeHtml(project.name)}</h3>
@@ -573,25 +543,27 @@
                 </div>
             </div>
             <div class="detail-body">
-                <div class="detail-section-label">Application Overview</div>
-                <div class="detail-full-desc">${escapeHtml(project.full_description || project.short_description || 'No additional description provided.')}</div>
-                ${techs.length > 0 ? `
-                    <div class="detail-section-label">Technology Stack</div>
-                    <div class="project-tech">
-                        ${techs.map(t => `<span>${escapeHtml(t)}</span>`).join('')}
-                    </div>
+                ${descriptionText ? `
+                    <div class="detail-section-label">വിവരണം / Overview</div>
+                    <p class="detail-full-desc">${escapeHtml(descriptionText)}</p>
+                ` : ''}
+                ${features.length > 0 ? `
+                    <div class="detail-section-label">പ്രധാന സവിശേഷതകൾ / Main Features</div>
+                    <ul class="detail-features-list">
+                        ${features.map(f => `<li><i class="fa-solid fa-circle-check"></i><span>${escapeHtml(f)}</span></li>`).join('')}
+                    </ul>
                 ` : ''}
                 <div class="detail-actions">
                     ${liveUrl ? `
-                        <a href="${escapeHtml(liveUrl)}" target="_blank" rel="noopener noreferrer" class="btn-project-link">
-                            <span>Live Demo</span>
+                        <a href="${escapeHtml(liveUrl)}" target="_blank" rel="noopener noreferrer" class="btn-visit-live">
+                            <span>Visit Live Website</span>
                             <i class="fa-solid fa-arrow-up-right-from-square"></i>
                         </a>
                     ` : ''}
                     ${githubUrl ? `
                         <a href="${escapeHtml(githubUrl)}" target="_blank" rel="noopener noreferrer" class="btn-project-secondary">
                             <i class="fa-brands fa-github"></i>
-                            <span>View GitHub Repository</span>
+                            <span>GitHub</span>
                         </a>
                     ` : ''}
                 </div>
