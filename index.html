@@ -4,6 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
     <meta name="google-site-verification" content="HUwfSaKZjE0L1uUTrx7RSZDbEWY2C8c__vYxCW-YJyM" />
     <title>Muhsin Mannani | Executive Portfolio &amp; Profile | മുഹ്സിൻ മന്നാനി</title>
 
@@ -45,7 +48,7 @@
     }
     </script>
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=20261209-5">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -651,9 +654,35 @@
     <!-- Toast Notification Container -->
     <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
-    <script src="config.js"></script>
-    <script src="app.js"></script>
-    <script src="admin.js"></script>
+    <script>
+        (function () {
+            var APP_VERSION = '20261209-5';
+            try {
+                if ('serviceWorker' in navigator) {
+                    navigator.serviceWorker.getRegistrations().then(function (regs) {
+                        regs.forEach(function (reg) { reg.unregister(); });
+                    });
+                }
+                if ('caches' in window) {
+                    caches.keys().then(function (keys) {
+                        keys.forEach(function (k) { caches.delete(k); });
+                    });
+                }
+                var prev = localStorage.getItem('portfolio_ui_version');
+                if (prev && prev !== APP_VERSION) {
+                    localStorage.setItem('portfolio_ui_version', APP_VERSION);
+                    if (!window.location.search.includes('v=' + APP_VERSION)) {
+                        window.location.replace(window.location.pathname + '?v=' + APP_VERSION + window.location.hash);
+                        return;
+                    }
+                }
+                localStorage.setItem('portfolio_ui_version', APP_VERSION);
+            } catch (e) {}
+        })();
+    </script>
+    <script src="config.js?v=20261209-5"></script>
+    <script src="app.js?v=20261209-5"></script>
+    <script src="admin.js?v=20261209-5"></script>
 </body>
 
 </html>

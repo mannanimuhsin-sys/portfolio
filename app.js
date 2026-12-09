@@ -43,6 +43,7 @@
 
     async function supabaseRest(path, options = {}) {
         const res = await fetch(`${supabaseUrl}/rest/v1${path}`, {
+            cache: 'no-store',
             ...options,
             headers: {
                 apikey: supabaseAnonKey,
@@ -72,6 +73,7 @@
     async function localFetch(path, options = {}) {
         const res = await fetch(apiUrl(path), {
             credentials: 'include',
+            cache: 'no-store',
             headers: {
                 'Content-Type': 'application/json',
                 ...(options.headers || {})
@@ -105,8 +107,20 @@
                 const rows = await supabaseRest('/portfolio_projects?status=eq.published&order=display_order.asc,id.asc&select=*');
                 return Array.isArray(rows) ? rows : [];
             }
-            const data = await localFetch('/api/projects', { method: 'GET' });
-            return Array.isArray(data.projects) ? data.projects : [];
+            try {
+                const data = await localFetch(`/api/projects?t=${Date.now()}`, { method: 'GET' });
+                if (Array.isArray(data.projects)) {
+                    return data.projects;
+                }
+            } catch {
+                // Static host fallback (e.g., GitHub Pages before Supabase keys are configured)
+            }
+            const staticRes = await fetch(`projects.json?t=${Date.now()}`, { cache: 'no-store' });
+            if (!staticRes.ok) {
+                throw new Error('Unable to load applications.');
+            }
+            const staticData = await staticRes.json();
+            return Array.isArray(staticData.projects) ? staticData.projects : [];
         },
 
         async checkSession() {

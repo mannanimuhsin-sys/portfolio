@@ -259,6 +259,7 @@ const PUBLIC_STATIC_FILES = new Map([
     ['/app.js', 'app.js'],
     ['/admin.js', 'admin.js'],
     ['/config.js', 'config.js'],
+    ['/projects.json', 'projects.json'],
     ['/profile.jpg', 'profile.jpg'],
     ['/robots.txt', 'robots.txt'],
     ['/sitemap.xml', 'sitemap.xml']
@@ -268,6 +269,7 @@ const MIME_TYPES = {
     '.html': 'text/html; charset=utf-8',
     '.css': 'text/css; charset=utf-8',
     '.js': 'application/javascript; charset=utf-8',
+    '.json': 'application/json; charset=utf-8',
     '.jpg': 'image/jpeg',
     '.jpeg': 'image/jpeg',
     '.png': 'image/png',
@@ -278,7 +280,7 @@ const MIME_TYPES = {
     '.xml': 'application/xml; charset=utf-8'
 };
 
-function serveStaticFile(res, filePath, cacheControl = 'no-cache') {
+function serveStaticFile(res, filePath, cacheControl = 'no-store, no-cache, must-revalidate') {
     fs.readFile(filePath, (err, content) => {
         if (err) {
             res.statusCode = 404;
@@ -290,6 +292,10 @@ function serveStaticFile(res, filePath, cacheControl = 'no-cache') {
         res.statusCode = 200;
         res.setHeader('Content-Type', MIME_TYPES[ext] || 'application/octet-stream');
         res.setHeader('Cache-Control', cacheControl);
+        if (cacheControl.includes('no-store')) {
+            res.setHeader('Pragma', 'no-cache');
+            res.setHeader('Expires', '0');
+        }
         res.end(content);
     });
 }
@@ -533,7 +539,7 @@ const server = http.createServer(async (req, res) => {
         // Explicitly allow only public static portfolio assets
         if (req.method === 'GET' && PUBLIC_STATIC_FILES.has(pathname)) {
             const targetFile = path.join(ROOT_DIR, PUBLIC_STATIC_FILES.get(pathname));
-            serveStaticFile(res, targetFile, 'no-cache');
+            serveStaticFile(res, targetFile, 'no-store, no-cache, must-revalidate');
             return;
         }
 

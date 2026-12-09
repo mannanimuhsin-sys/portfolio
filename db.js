@@ -204,6 +204,17 @@ function seedInitialProjectsIfEmpty() {
             p.banner_icon
         );
     }
+    exportPublicProjectsJson();
+}
+
+function exportPublicProjectsJson() {
+    try {
+        const projects = listProjects({ includeDrafts: false });
+        const outPath = path.join(__dirname, 'projects.json');
+        fs.writeFileSync(outPath, JSON.stringify({ projects }, null, 2) + '\n', 'utf8');
+    } catch {
+        // ignore export write failures in read-only environments
+    }
 }
 
 function normalizeProjectRow(row) {
@@ -313,6 +324,7 @@ function createProject(data) {
         String(data.banner_icon || 'fa-solid fa-layer-group').trim() || 'fa-solid fa-layer-group'
     );
 
+    exportPublicProjectsJson();
     return getProjectById(info.lastInsertRowid);
 }
 
@@ -376,6 +388,7 @@ function updateProject(id, data) {
         Number(id)
     );
 
+    exportPublicProjectsJson();
     return getProjectById(id);
 }
 
@@ -383,6 +396,7 @@ function deleteProject(id) {
     const existing = getProjectById(id);
     if (!existing) return false;
     db.prepare('DELETE FROM projects WHERE id = ?').run(Number(id));
+    exportPublicProjectsJson();
     return true;
 }
 
@@ -398,6 +412,7 @@ function reorderProjects(orderedIds) {
         db.exec('ROLLBACK');
         throw err;
     }
+    exportPublicProjectsJson();
     return listProjects({ includeDrafts: true });
 }
 
@@ -454,5 +469,6 @@ module.exports = {
     createSession,
     getValidSession,
     deleteSession,
-    deleteAllSessionsExcept
+    deleteAllSessionsExcept,
+    exportPublicProjectsJson
 };
