@@ -236,6 +236,31 @@ body.app-body {
     margin-bottom: 22px;
 }
 
+.view-page-header-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.apps-count-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 15px;
+    border-radius: 999px;
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    font-size: 0.82rem;
+    font-weight: 800;
+    border: 1px solid rgba(5, 150, 105, 0.2);
+}
+
+.project-card-clickable {
+    cursor: pointer;
+}
+
 .view-page-header h1 {
     font-size: 1.75rem;
     font-weight: 800;

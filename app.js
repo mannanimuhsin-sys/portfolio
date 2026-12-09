@@ -403,6 +403,7 @@
     const projectsGrid = document.getElementById('projectsGrid');
     const projectFilters = document.getElementById('projectFilters');
     const statAppsCount = document.getElementById('statAppsCount');
+    const appsTotalPill = document.getElementById('appsTotalPill');
     const detailModal = document.getElementById('projectDetailModal');
     const detailModalContent = document.getElementById('detailModalContent');
     const closeDetailModalBtn = document.getElementById('closeDetailModal');
@@ -471,7 +472,7 @@
 
             return `
                 <article class="project-card${project.is_featured ? ' is-featured' : ''}" data-project-id="${project.id}">
-                    <div class="project-banner ${coverUrl ? 'has-cover' : themeClass}">
+                    <div class="project-banner project-card-clickable ${coverUrl ? 'has-cover' : themeClass}" data-open-profile="${project.id}">
                         ${coverUrl ? `<img src="${escapeHtml(coverUrl)}" alt="${escapeHtml(project.name)} cover" class="project-cover-img" loading="lazy">` : ''}
                         <div class="project-banner-scrim"></div>
                         <div class="project-banner-top">
@@ -486,7 +487,7 @@
                         </div>
                     </div>
                     <div class="project-body">
-                        <h3>${escapeHtml(project.name)}</h3>
+                        <h3 class="project-card-clickable" data-open-profile="${project.id}">${escapeHtml(project.name)}</h3>
                         ${project.heading ? `<div class="project-heading-sub">${escapeHtml(project.heading)}</div>` : ''}
                         <p class="project-desc">${escapeHtml(project.short_description || project.full_description || '')}</p>
                         ${techs.length > 0 ? `
@@ -497,7 +498,7 @@
                         <div class="project-footer">
                             ${liveUrl ? `
                                 <a href="${escapeHtml(liveUrl)}" target="_blank" rel="noopener noreferrer" class="btn-project-link">
-                                    <span>Live Website</span>
+                                    <span>Open App</span>
                                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                 </a>
                             ` : ''}
@@ -508,8 +509,8 @@
                                 </a>
                             ` : ''}
                             <button type="button" class="btn-project-secondary btn-view-details" data-project-id="${project.id}">
-                                <i class="fa-solid fa-circle-info"></i>
-                                <span>Details</span>
+                                <i class="fa-solid fa-id-card"></i>
+                                <span>App Profile</span>
                             </button>
                         </div>
                     </div>
@@ -517,9 +518,9 @@
             `;
         }).join('');
 
-        projectsGrid.querySelectorAll('.btn-view-details').forEach(btn => {
-            btn.addEventListener('click', () => {
-                const id = Number(btn.dataset.projectId);
+        projectsGrid.querySelectorAll('.btn-view-details, [data-open-profile]').forEach(el => {
+            el.addEventListener('click', () => {
+                const id = Number(el.dataset.projectId || el.dataset.openProfile);
                 const project = publicProjects.find(p => p.id === id);
                 if (project) openProjectDetailModal(project);
             });
@@ -616,6 +617,10 @@
             if (navAppsBadge) {
                 navAppsBadge.textContent = String(publicProjects.length);
                 navAppsBadge.hidden = publicProjects.length === 0;
+            }
+            if (appsTotalPill) {
+                const count = publicProjects.length;
+                appsTotalPill.innerHTML = `<i class="fa-solid fa-layer-group"></i><span>${count} Live App${count === 1 ? '' : 's'}</span>`;
             }
             if (activeFilter !== 'all' && activeFilter !== '__featured__' && !publicProjects.some(p => p.category === activeFilter)) {
                 activeFilter = 'all';

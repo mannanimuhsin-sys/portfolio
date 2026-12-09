@@ -45,6 +45,7 @@
     const editorFormTitle = document.getElementById('editorFormTitle');
     const cancelEditorBtn = document.getElementById('cancelEditorBtn');
     const resetEditorBtn = document.getElementById('resetEditorBtn');
+    const saveAndAddAnotherBtn = document.getElementById('saveAndAddAnotherBtn');
     const saveAppBtn = document.getElementById('saveAppBtn');
 
     const editAppId = document.getElementById('editAppId');
@@ -559,8 +560,8 @@
         e.target.value = '';
     });
 
-    appEditorForm?.addEventListener('submit', async (e) => {
-        e.preventDefault();
+    async function submitAppForm(addAnother = false) {
+        if (appEditorForm && !appEditorForm.reportValidity()) return;
         const id = editAppId.value ? Number(editAppId.value) : null;
         const payload = {
             name: fieldName.value.trim(),
@@ -581,19 +582,34 @@
         };
 
         saveAppBtn.disabled = true;
+        if (saveAndAddAnotherBtn) saveAndAddAnotherBtn.disabled = true;
         saveAppBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i><span>Saving...</span>';
 
         try {
             await client.saveProject(id, payload);
             showToast(id ? 'Application updated permanently.' : 'New application added to portfolio.');
             await Promise.all([fetchAdminProjects(), reloadProjects()]);
-            switchAdminView('all');
+            if (addAnother) {
+                openEditorForProject(null);
+            } else {
+                switchAdminView('all');
+            }
         } catch (err) {
             showToast(err.message || 'Failed to save application.', true);
         } finally {
             saveAppBtn.disabled = false;
+            if (saveAndAddAnotherBtn) saveAndAddAnotherBtn.disabled = false;
             saveAppBtn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i><span>Save Application</span>';
         }
+    }
+
+    appEditorForm?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        await submitAppForm(false);
+    });
+
+    saveAndAddAnotherBtn?.addEventListener('click', async () => {
+        await submitAppForm(true);
     });
 
     cancelEditorBtn?.addEventListener('click', () => switchAdminView('all'));
