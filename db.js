@@ -223,6 +223,36 @@ function seedInitialProjectsIfEmpty() {
             display_order: 5,
             banner_theme: 'blue',
             banner_icon: 'fa-solid fa-landmark'
+        },
+        {
+            name: 'MISBAHUL ULOOM MADRASA',
+            heading: 'Misbahul Uloom Madrasa – Smart Management System (SKIMVB Reg. No. 4224)',
+            short_description: 'മിസ്ബാഹുൽ ഉലൂം മദ്രസ പെരുവണയുടെ വിദ്യാഭ്യാസ, ഭരണനിർവഹണ, വിദ്യാർത്ഥി സേവന പ്രവർത്തനങ്ങൾ ഡിജിറ്റലായി ഏകോപിപ്പിക്കുന്നതിനായി രൂപകൽപ്പന ചെയ്ത് വികസിപ്പിച്ച സമഗ്ര ഡിജിറ്റൽ പ്ലാറ്റ്‌ഫോമാണ് ഇത്. വിദ്യാർത്ഥി ഐഡി രജിസ്ട്രേഷൻ, പരീക്ഷാ ഫലങ്ങൾ, ഹാജർ വിവരങ്ങൾ, അറിയിപ്പുകൾ, കമ്മിറ്റി വിവരങ്ങൾ, ഓൺലൈൻ ക്വിസ്, ഡിജിറ്റൽ സ്ലേറ്റ്, ബ്ലഡ് ബാങ്ക്, ഖിബ്‌ല ഫൈൻഡർ എന്നിവ ഒരൊറ്റ പ്ലാറ്റ്‌ഫോമിൽ ലഭ്യമാക്കുന്നു.',
+            full_description: [
+                'Student ID Registration Portal',
+                'Student Dashboard & Statistics',
+                'Annual Examination Results',
+                'Online Special Day Quiz',
+                'Digital Slate',
+                'SKSBV Unit Committee',
+                'Live Notice Board',
+                'Student Attendance',
+                'Blood Bank Registration',
+                'Qibla Finder',
+                'Contact Directory',
+                'Admin Panel'
+            ].join('\n'),
+            logo_url: 'assets/misbahul-uloom-madrasa-logo.jpg',
+            cover_image: '',
+            category: 'Madrasa System',
+            technologies: ['Smart Madrasa Management System', 'SKIMVB Reg. No. 4224', 'Admin Panel'],
+            live_url: 'https://mannanimuhsin-sys.github.io/my-website-1/',
+            github_url: '',
+            status: 'published',
+            is_featured: 1,
+            display_order: 6,
+            banner_theme: 'indigo',
+            banner_icon: 'fa-solid fa-school-flag'
         }
     ];
 

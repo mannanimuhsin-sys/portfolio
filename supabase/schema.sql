@@ -86,6 +86,16 @@ SELECT * FROM (
         '["Organizational Management App","SKSSF Chapparappadavu Zone"]'::jsonb,
         'https://skssf-cpdv-zone.surge.sh/app', '', 'published', TRUE, 5,
         'blue', 'fa-solid fa-landmark'
+    ),
+    (
+        'MISBAHUL ULOOM MADRASA',
+        'Misbahul Uloom Madrasa – Smart Management System (SKIMVB Reg. No. 4224)',
+        'മിസ്ബാഹുൽ ഉലൂം മദ്രസ പെരുവണയുടെ വിദ്യാഭ്യാസ, ഭരണനിർവഹണ, വിദ്യാർത്ഥി സേവന പ്രവർത്തനങ്ങൾ ഡിജിറ്റലായി ഏകോപിപ്പിക്കുന്നതിനായി രൂപകൽപ്പന ചെയ്ത് വികസിപ്പിച്ച സമഗ്ര ഡിജിറ്റൽ പ്ലാറ്റ്‌ഫോമാണ് ഇത്. വിദ്യാർത്ഥി ഐഡി രജിസ്ട്രേഷൻ, പരീക്ഷാ ഫലങ്ങൾ, ഹാജർ വിവരങ്ങൾ, അറിയിപ്പുകൾ, കമ്മിറ്റി വിവരങ്ങൾ, ഓൺലൈൻ ക്വിസ്, ഡിജിറ്റൽ സ്ലേറ്റ്, ബ്ലഡ് ബാങ്ക്, ഖിബ്‌ല ഫൈൻഡർ എന്നിവ ഒരൊറ്റ പ്ലാറ്റ്‌ഫോമിൽ ലഭ്യമാക്കുന്നു.',
+        E'Student ID Registration Portal\nStudent Dashboard & Statistics\nAnnual Examination Results\nOnline Special Day Quiz\nDigital Slate\nSKSBV Unit Committee\nLive Notice Board\nStudent Attendance\nBlood Bank Registration\nQibla Finder\nContact Directory\nAdmin Panel',
+        'assets/misbahul-uloom-madrasa-logo.jpg', '', 'Madrasa System',
+        '["Smart Madrasa Management System","SKIMVB Reg. No. 4224","Admin Panel"]'::jsonb,
+        'https://mannanimuhsin-sys.github.io/my-website-1/', '', 'published', TRUE, 6,
+        'indigo', 'fa-solid fa-school-flag'
     )
 ) AS seed_data(
     name, heading, short_description, full_description,
@@ -167,6 +177,26 @@ UPDATE public.portfolio_projects
 SET live_url = 'https://skssf-cpdv-zone.surge.sh/app',
     updated_at = NOW()
 WHERE name = 'MASĪRA' AND (live_url IS NULL OR live_url = '');
+
+-- Ensure MISBAHUL ULOOM MADRASA exists if table was already seeded
+INSERT INTO public.portfolio_projects (
+    name, heading, short_description, full_description,
+    logo_url, cover_image, category, technologies,
+    live_url, github_url, status, is_featured, display_order,
+    banner_theme, banner_icon
+)
+SELECT
+    'MISBAHUL ULOOM MADRASA',
+    'Misbahul Uloom Madrasa – Smart Management System (SKIMVB Reg. No. 4224)',
+    'മിസ്ബാഹുൽ ഉലൂം മദ്രസ പെരുവണയുടെ വിദ്യാഭ്യാസ, ഭരണനിർവഹണ, വിദ്യാർത്ഥി സേവന പ്രവർത്തനങ്ങൾ ഡിജിറ്റലായി ഏകോപിപ്പിക്കുന്നതിനായി രൂപകൽപ്പന ചെയ്ത് വികസിപ്പിച്ച സമഗ്ര ഡിജിറ്റൽ പ്ലാറ്റ്‌ഫോമാണ് ഇത്. വിദ്യാർത്ഥി ഐഡി രജിസ്ട്രേഷൻ, പരീക്ഷാ ഫലങ്ങൾ, ഹാജർ വിവരങ്ങൾ, അറിയിപ്പുകൾ, കമ്മിറ്റി വിവരങ്ങൾ, ഓൺലൈൻ ക്വിസ്, ഡിജിറ്റൽ സ്ലേറ്റ്, ബ്ലഡ് ബാങ്ക്, ഖിബ്‌ല ഫൈൻഡർ എന്നിവ ഒരൊറ്റ പ്ലാറ്റ്‌ഫോമിൽ ലഭ്യമാക്കുന്നു.',
+    E'Student ID Registration Portal\nStudent Dashboard & Statistics\nAnnual Examination Results\nOnline Special Day Quiz\nDigital Slate\nSKSBV Unit Committee\nLive Notice Board\nStudent Attendance\nBlood Bank Registration\nQibla Finder\nContact Directory\nAdmin Panel',
+    'assets/misbahul-uloom-madrasa-logo.jpg', '', 'Madrasa System',
+    '["Smart Madrasa Management System","SKIMVB Reg. No. 4224","Admin Panel"]'::jsonb,
+    'https://mannanimuhsin-sys.github.io/my-website-1/', '', 'published', TRUE, 6,
+    'indigo', 'fa-solid fa-school-flag'
+WHERE NOT EXISTS (
+    SELECT 1 FROM public.portfolio_projects WHERE name = 'MISBAHUL ULOOM MADRASA'
+);
 
 -- Row Level Security: Public can only read published projects
 ALTER TABLE public.portfolio_projects ENABLE ROW LEVEL SECURITY;
