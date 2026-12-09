@@ -216,7 +216,7 @@ function seedInitialProjectsIfEmpty() {
             cover_image: '',
             category: 'Organizational App',
             technologies: ['Organizational Management App', 'SKSSF Chapparappadavu Zone'],
-            live_url: '',
+            live_url: 'https://skssf-cpdv-zone.surge.sh/app',
             github_url: '',
             status: 'published',
             is_featured: 1,

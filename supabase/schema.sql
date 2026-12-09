@@ -84,7 +84,7 @@ SELECT * FROM (
         E'SKSSF ചപ്പാരപ്പടവ് മേഖലാ കമ്മിറ്റിക്കായി പ്രത്യേകം വികസിപ്പിച്ചത്\nശാഖാ പര്യടന പ്രവർത്തനങ്ങളുടെ ഡിജിറ്റൽ ഏകോപനം\nശാഖകളുടെ പ്രവർത്തന വിലയിരുത്തലും റിപ്പോർട്ടിംഗും\nശാഖകൾ, ക്ലസ്റ്ററുകൾ, ഭാരവാഹികൾ എന്നിവരുടെ ഏകീകൃത ശൃംഖല\nസംഘടനാ സംവിധാനം ശക്തിപ്പെടുത്തുന്ന മാനേജ്മെന്റ് പ്ലാറ്റ്ഫോം',
         'assets/masira-icon.jpg', '', 'Organizational App',
         '["Organizational Management App","SKSSF Chapparappadavu Zone"]'::jsonb,
-        '', '', 'published', TRUE, 5,
+        'https://skssf-cpdv-zone.surge.sh/app', '', 'published', TRUE, 5,
         'blue', 'fa-solid fa-landmark'
     )
 ) AS seed_data(
@@ -157,11 +157,16 @@ SELECT
     E'SKSSF ചപ്പാരപ്പടവ് മേഖലാ കമ്മിറ്റിക്കായി പ്രത്യേകം വികസിപ്പിച്ചത്\nശാഖാ പര്യടന പ്രവർത്തനങ്ങളുടെ ഡിജിറ്റൽ ഏകോപനം\nശാഖകളുടെ പ്രവർത്തന വിലയിരുത്തലും റിപ്പോർട്ടിംഗും\nശാഖകൾ, ക്ലസ്റ്ററുകൾ, ഭാരവാഹികൾ എന്നിവരുടെ ഏകീകൃത ശൃംഖല\nസംഘടനാ സംവിധാനം ശക്തിപ്പെടുത്തുന്ന മാനേജ്മെന്റ് പ്ലാറ്റ്ഫോം',
     'assets/masira-icon.jpg', '', 'Organizational App',
     '["Organizational Management App","SKSSF Chapparappadavu Zone"]'::jsonb,
-    '', '', 'published', TRUE, 5,
+    'https://skssf-cpdv-zone.surge.sh/app', '', 'published', TRUE, 5,
     'blue', 'fa-solid fa-landmark'
 WHERE NOT EXISTS (
     SELECT 1 FROM public.portfolio_projects WHERE name = 'MASĪRA'
 );
+
+UPDATE public.portfolio_projects
+SET live_url = 'https://skssf-cpdv-zone.surge.sh/app',
+    updated_at = NOW()
+WHERE name = 'MASĪRA' AND (live_url IS NULL OR live_url = '');
 
 -- Row Level Security: Public can only read published projects
 ALTER TABLE public.portfolio_projects ENABLE ROW LEVEL SECURITY;

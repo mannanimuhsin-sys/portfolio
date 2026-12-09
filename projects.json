@@ -112,7 +112,7 @@
         "Organizational Management App",
         "SKSSF Chapparappadavu Zone"
       ],
-      "live_url": "",
+      "live_url": "https://skssf-cpdv-zone.surge.sh/app",
       "github_url": "",
       "status": "published",
       "is_featured": true,
@@ -120,7 +120,7 @@
       "banner_theme": "blue",
       "banner_icon": "fa-solid fa-landmark",
       "created_at": "2026-12-09 14:41:26",
-      "updated_at": "2026-12-09 14:41:26"
+      "updated_at": "2026-12-09 14:44:43"
     }
   ]
 }
