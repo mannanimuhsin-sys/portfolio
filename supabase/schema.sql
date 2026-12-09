@@ -96,6 +96,16 @@ SELECT * FROM (
         '["Smart Madrasa Management System","SKIMVB Reg. No. 4224","Admin Panel"]'::jsonb,
         'https://mannanimuhsin-sys.github.io/my-website-1/', '', 'published', TRUE, 6,
         'indigo', 'fa-solid fa-school-flag'
+    ),
+    (
+        'Pixora',
+        'Campaign & Event Poster Maker',
+        'ഏതെങ്കിലും പരിപാടികളിലോ ക്യാമ്പയിനുകളിലോ "ഞാനും ഉണ്ടാകും" പോലുള്ള ഹെഡിങ്ങുകളോടുകൂടി സ്വന്തം ഫോട്ടോ ചേർത്ത് എളുപ്പത്തിൽ പോസ്റ്റർ നിർമ്മിക്കാൻ സഹായിക്കുന്ന വെബ് ആപ്ലിക്കേഷനാണ് Pixora. ഇതിൽ ഫോട്ടോ അപ്‌ലോഡ് ചെയ്ത് വേഗത്തിൽ പങ്കുവെക്കാവുന്ന പോസ്റ്ററുകൾ തയ്യാറാക്കാൻ സാധിക്കും. നിർമ്മിച്ചത്: മുഹ്സിൻ മന്നാനി.',
+        E'സ്വന്തം ഫോട്ടോ അപ്‌ലോഡ് ചെയ്ത് പോസ്റ്റർ നിർമ്മാണം\n"ഞാനും ഉണ്ടാകും" പോലുള്ള ക്യാമ്പയിൻ ഫ്രെയിമുകൾ\nവേഗത്തിൽ ഡൗൺലോഡ് & ഷെയർ സൗകര്യം\nമൊബൈലിൽ എളുപ്പത്തിൽ ഉപയോഗിക്കാവുന്ന വെബ് ആപ്പ്\nനിർമ്മിച്ചത്: മുഹ്സിൻ മന്നാനി',
+        'assets/pixora-icon.jpg', '', 'Poster Maker',
+        '["Poster Generator","Campaign Frames","Vercel"]'::jsonb,
+        'https://pixora-three-orcin.vercel.app/p/crljZ0EH0', '', 'published', TRUE, 7,
+        'indigo', 'fa-solid fa-image'
     )
 ) AS seed_data(
     name, heading, short_description, full_description,
@@ -196,6 +206,26 @@ SELECT
     'indigo', 'fa-solid fa-school-flag'
 WHERE NOT EXISTS (
     SELECT 1 FROM public.portfolio_projects WHERE name = 'MISBAHUL ULOOM MADRASA'
+);
+
+-- Ensure Pixora exists if table was already seeded
+INSERT INTO public.portfolio_projects (
+    name, heading, short_description, full_description,
+    logo_url, cover_image, category, technologies,
+    live_url, github_url, status, is_featured, display_order,
+    banner_theme, banner_icon
+)
+SELECT
+    'Pixora',
+    'Campaign & Event Poster Maker',
+    'ഏതെങ്കിലും പരിപാടികളിലോ ക്യാമ്പയിനുകളിലോ "ഞാനും ഉണ്ടാകും" പോലുള്ള ഹെഡിങ്ങുകളോടുകൂടി സ്വന്തം ഫോട്ടോ ചേർത്ത് എളുപ്പത്തിൽ പോസ്റ്റർ നിർമ്മിക്കാൻ സഹായിക്കുന്ന വെബ് ആപ്ലിക്കേഷനാണ് Pixora. ഇതിൽ ഫോട്ടോ അപ്‌ലോഡ് ചെയ്ത് വേഗത്തിൽ പങ്കുവെക്കാവുന്ന പോസ്റ്ററുകൾ തയ്യാറാക്കാൻ സാധിക്കും. നിർമ്മിച്ചത്: മുഹ്സിൻ മന്നാനി.',
+    E'സ്വന്തം ഫോട്ടോ അപ്‌ലോഡ് ചെയ്ത് പോസ്റ്റർ നിർമ്മാണം\n"ഞാനും ഉണ്ടാകും" പോലുള്ള ക്യാമ്പയിൻ ഫ്രെയിമുകൾ\nവേഗത്തിൽ ഡൗൺലോഡ് & ഷെയർ സൗകര്യം\nമൊബൈലിൽ എളുപ്പത്തിൽ ഉപയോഗിക്കാവുന്ന വെബ് ആപ്പ്\nനിർമ്മിച്ചത്: മുഹ്സിൻ മന്നാനി',
+    'assets/pixora-icon.jpg', '', 'Poster Maker',
+    '["Poster Generator","Campaign Frames","Vercel"]'::jsonb,
+    'https://pixora-three-orcin.vercel.app/p/crljZ0EH0', '', 'published', TRUE, 7,
+    'indigo', 'fa-solid fa-image'
+WHERE NOT EXISTS (
+    SELECT 1 FROM public.portfolio_projects WHERE name = 'Pixora'
 );
 
 -- Row Level Security: Public can only read published projects

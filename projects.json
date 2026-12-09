@@ -1,7 +1,7 @@
 {
   "projects": [
     {
-      "id": 18,
+      "id": 24,
       "name": "FESTIVA",
       "heading": "Smart Fest Management Platform",
       "short_description": "വിദ്യാർത്ഥികളുടെ മത്സരങ്ങൾ, ടീമുകൾ, പ്രോഗ്രാമുകൾ, ലൈവ് റിസൾട്ടുകൾ, സ്കോർബോർഡ്, പോസ്റ്ററുകൾ, ചാമ്പ്യൻഷിപ്പ് എന്നിവ നിയന്ത്രിക്കാനും പ്രസിദ്ധീകരിക്കാനുമുള്ള സമ്പൂർണ ഫെസ്റ്റ് മാനേജ്മെന്റ് പ്ലാറ്റ്ഫോം.",
@@ -22,11 +22,11 @@
       "display_order": 1,
       "banner_theme": "indigo",
       "banner_icon": "fa-solid fa-trophy",
-      "created_at": "2026-12-09 15:53:01",
-      "updated_at": "2026-12-09 15:53:01"
+      "created_at": "2026-12-09 16:09:25",
+      "updated_at": "2026-12-09 16:09:25"
     },
     {
-      "id": 19,
+      "id": 25,
       "name": "Madrasa Management System",
       "heading": "Digital Madrasa Administration",
       "short_description": "മദ്രസാ വിദ്യാർത്ഥികളുടെ വിവരങ്ങൾ, ഹാജർ, പരീക്ഷാ ഫലങ്ങൾ, അഡ്മിനിസ്ട്രേഷൻ എന്നിവ ഡിജിറ്റലായി കൈകാര്യം ചെയ്യാനുള്ള സമ്പൂർണ വെബ് ആപ്ലിക്കേഷൻ.",
@@ -47,11 +47,11 @@
       "display_order": 2,
       "banner_theme": "emerald",
       "banner_icon": "fa-solid fa-school-flag",
-      "created_at": "2026-12-09 15:53:01",
-      "updated_at": "2026-12-09 15:53:01"
+      "created_at": "2026-12-09 16:09:25",
+      "updated_at": "2026-12-09 16:09:25"
     },
     {
-      "id": 20,
+      "id": 26,
       "name": "Digital Library Management System",
       "heading": "Smart Book Inventory & Circulation",
       "short_description": "ലൈബ്രറിയിലെ പുസ്തകങ്ങളുടെ സ്റ്റോക്ക്, പുസ്തകം എടുക്കലും തിരികെ നൽകലും, അംഗങ്ങളുടെ രജിസ്ട്രേഷൻ എന്നിവ എളുപ്പത്തിൽ നിയന്ത്രിക്കാനുള്ള ഡിജിറ്റൽ പ്ലാറ്റ്ഫോം.",
@@ -71,11 +71,11 @@
       "display_order": 3,
       "banner_theme": "amber",
       "banner_icon": "fa-solid fa-book-bookmark",
-      "created_at": "2026-12-09 15:53:01",
-      "updated_at": "2026-12-09 15:53:01"
+      "created_at": "2026-12-09 16:09:25",
+      "updated_at": "2026-12-09 16:09:25"
     },
     {
-      "id": 21,
+      "id": 27,
       "name": "മുഹമ്മദ് സഅദി വളാഞ്ചേരി",
       "heading": "Official Website of Muhammad Sa’adi Valanchery",
       "short_description": "ശൈഖുനാ ഉസ്താദ് മുഹമ്മദ് സഅദി വളാഞ്ചേരിയുടെ വ്യക്തിവിവരങ്ങൾ, ജീവചരിത്രം, ഫോട്ടോ ഗാലറി, ദർസ് വിവരങ്ങൾ, ഹിഫ്ളുൽ ഖുർആൻ കോളേജ്, ഇസ്‌ലാമിക ക്ലാസുകൾ എന്നിവ ഒരൊറ്റ ഡിജിറ്റൽ പ്ലാറ്റ്‌ഫോമിൽ ലഭ്യമാക്കുന്നതിനായി രൂപകൽപ്പന ചെയ്ത് വികസിപ്പിച്ച വെബ്സൈറ്റ്. വിവരങ്ങൾ ക്രമീകരിക്കാനും പുതുക്കാനും സഹായിക്കുന്ന അഡ്മിൻ പാനലും ഇതിന്റെ പ്രത്യേകതയാണ്.",
@@ -96,11 +96,11 @@
       "display_order": 4,
       "banner_theme": "emerald",
       "banner_icon": "fa-solid fa-mosque",
-      "created_at": "2026-12-09 15:53:01",
-      "updated_at": "2026-12-09 15:53:01"
+      "created_at": "2026-12-09 16:09:25",
+      "updated_at": "2026-12-09 16:09:25"
     },
     {
-      "id": 22,
+      "id": 28,
       "name": "MASĪRA",
       "heading": "Organizational Coordination App – SKSSF Chapparappadavu Zone",
       "short_description": "SKSSF ചപ്പാരപ്പടവ് മേഖലാ കമ്മിറ്റിയുടെ സംഘടനാ പ്രവർത്തനങ്ങൾ ഡിജിറ്റലായി ഏകോപിപ്പിക്കുന്നതിനായി വികസിപ്പിച്ച ആപ്ലിക്കേഷനാണ് MASĪRA. മേഖലയിലെ ശാഖകൾ, ക്ലസ്റ്ററുകൾ, ഭാരവാഹികൾ എന്നിവരെ ഒരു ഏകീകൃത ഡിജിറ്റൽ സംവിധാനത്തിലൂടെ ബന്ധിപ്പിച്ച് ശാഖാ പര്യടന പ്രവർത്തനങ്ങൾ ക്രമബദ്ധമാക്കാനും വിലയിരുത്താനും ലക്ഷ്യമിടുന്നു.",
@@ -119,11 +119,11 @@
       "display_order": 5,
       "banner_theme": "blue",
       "banner_icon": "fa-solid fa-landmark",
-      "created_at": "2026-12-09 15:53:01",
-      "updated_at": "2026-12-09 15:53:01"
+      "created_at": "2026-12-09 16:09:25",
+      "updated_at": "2026-12-09 16:09:25"
     },
     {
-      "id": 23,
+      "id": 29,
       "name": "MISBAHUL ULOOM MADRASA",
       "heading": "Misbahul Uloom Madrasa – Smart Management System (SKIMVB Reg. No. 4224)",
       "short_description": "മിസ്ബാഹുൽ ഉലൂം മദ്രസ പെരുവണയുടെ വിദ്യാഭ്യാസ, ഭരണനിർവഹണ, വിദ്യാർത്ഥി സേവന പ്രവർത്തനങ്ങൾ ഡിജിറ്റലായി ഏകോപിപ്പിക്കുന്നതിനായി രൂപകൽപ്പന ചെയ്ത് വികസിപ്പിച്ച സമഗ്ര ഡിജിറ്റൽ പ്ലാറ്റ്‌ഫോമാണ് ഇത്. വിദ്യാർത്ഥി ഐഡി രജിസ്ട്രേഷൻ, പരീക്ഷാ ഫലങ്ങൾ, ഹാജർ വിവരങ്ങൾ, അറിയിപ്പുകൾ, കമ്മിറ്റി വിവരങ്ങൾ, ഓൺലൈൻ ക്വിസ്, ഡിജിറ്റൽ സ്ലേറ്റ്, ബ്ലഡ് ബാങ്ക്, ഖിബ്‌ല ഫൈൻഡർ എന്നിവ ഒരൊറ്റ പ്ലാറ്റ്‌ഫോമിൽ ലഭ്യമാക്കുന്നു.",
@@ -143,8 +143,32 @@
       "display_order": 6,
       "banner_theme": "indigo",
       "banner_icon": "fa-solid fa-school-flag",
-      "created_at": "2026-12-09 15:53:01",
-      "updated_at": "2026-12-09 15:53:01"
+      "created_at": "2026-12-09 16:09:25",
+      "updated_at": "2026-12-09 16:09:25"
+    },
+    {
+      "id": 30,
+      "name": "Pixora",
+      "heading": "Campaign & Event Poster Maker",
+      "short_description": "ഏതെങ്കിലും പരിപാടികളിലോ ക്യാമ്പയിനുകളിലോ \"ഞാനും ഉണ്ടാകും\" പോലുള്ള ഹെഡിങ്ങുകളോടുകൂടി സ്വന്തം ഫോട്ടോ ചേർത്ത് എളുപ്പത്തിൽ പോസ്റ്റർ നിർമ്മിക്കാൻ സഹായിക്കുന്ന വെബ് ആപ്ലിക്കേഷനാണ് Pixora. ഇതിൽ ഫോട്ടോ അപ്‌ലോഡ് ചെയ്ത് വേഗത്തിൽ പങ്കുവെക്കാവുന്ന പോസ്റ്ററുകൾ തയ്യാറാക്കാൻ സാധിക്കും. നിർമ്മിച്ചത്: മുഹ്സിൻ മന്നാനി.",
+      "full_description": "സ്വന്തം ഫോട്ടോ അപ്‌ലോഡ് ചെയ്ത് പോസ്റ്റർ നിർമ്മാണം\n\"ഞാനും ഉണ്ടാകും\" പോലുള്ള ക്യാമ്പയിൻ ഫ്രെയിമുകൾ\nവേഗത്തിൽ ഡൗൺലോഡ് & ഷെയർ സൗകര്യം\nമൊബൈലിൽ എളുപ്പത്തിൽ ഉപയോഗിക്കാവുന്ന വെബ് ആപ്പ്\nനിർമ്മിച്ചത്: മുഹ്സിൻ മന്നാനി",
+      "logo_url": "assets/pixora-icon.jpg",
+      "cover_image": "",
+      "category": "Poster Maker",
+      "technologies": [
+        "Poster Generator",
+        "Campaign Frames",
+        "Vercel"
+      ],
+      "live_url": "https://pixora-three-orcin.vercel.app/p/crljZ0EH0",
+      "github_url": "",
+      "status": "published",
+      "is_featured": true,
+      "display_order": 7,
+      "banner_theme": "indigo",
+      "banner_icon": "fa-solid fa-image",
+      "created_at": "2026-12-09 16:09:25",
+      "updated_at": "2026-12-09 16:09:25"
     }
   ]
 }

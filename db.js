@@ -253,6 +253,29 @@ function seedInitialProjectsIfEmpty() {
             display_order: 6,
             banner_theme: 'indigo',
             banner_icon: 'fa-solid fa-school-flag'
+        },
+        {
+            name: 'Pixora',
+            heading: 'Campaign & Event Poster Maker',
+            short_description: 'ഏതെങ്കിലും പരിപാടികളിലോ ക്യാമ്പയിനുകളിലോ "ഞാനും ഉണ്ടാകും" പോലുള്ള ഹെഡിങ്ങുകളോടുകൂടി സ്വന്തം ഫോട്ടോ ചേർത്ത് എളുപ്പത്തിൽ പോസ്റ്റർ നിർമ്മിക്കാൻ സഹായിക്കുന്ന വെബ് ആപ്ലിക്കേഷനാണ് Pixora. ഇതിൽ ഫോട്ടോ അപ്‌ലോഡ് ചെയ്ത് വേഗത്തിൽ പങ്കുവെക്കാവുന്ന പോസ്റ്ററുകൾ തയ്യാറാക്കാൻ സാധിക്കും. നിർമ്മിച്ചത്: മുഹ്സിൻ മന്നാനി.',
+            full_description: [
+                'സ്വന്തം ഫോട്ടോ അപ്‌ലോഡ് ചെയ്ത് പോസ്റ്റർ നിർമ്മാണം',
+                '"ഞാനും ഉണ്ടാകും" പോലുള്ള ക്യാമ്പയിൻ ഫ്രെയിമുകൾ',
+                'വേഗത്തിൽ ഡൗൺലോഡ് & ഷെയർ സൗകര്യം',
+                'മൊബൈലിൽ എളുപ്പത്തിൽ ഉപയോഗിക്കാവുന്ന വെബ് ആപ്പ്',
+                'നിർമ്മിച്ചത്: മുഹ്സിൻ മന്നാനി'
+            ].join('\n'),
+            logo_url: 'assets/pixora-icon.jpg',
+            cover_image: '',
+            category: 'Poster Maker',
+            technologies: ['Poster Generator', 'Campaign Frames', 'Vercel'],
+            live_url: 'https://pixora-three-orcin.vercel.app/p/crljZ0EH0',
+            github_url: '',
+            status: 'published',
+            is_featured: 1,
+            display_order: 7,
+            banner_theme: 'indigo',
+            banner_icon: 'fa-solid fa-image'
         }
     ];
 
