@@ -629,6 +629,104 @@
         }
     }
 
+    // =========================================================================
+    // PWA Install App Prompt (Android / Desktop / iOS Safari)
+    // =========================================================================
+    let deferredInstallPrompt = null;
+    const installAppBtn = document.getElementById('installAppBtn');
+    const topbarInstallBtn = document.getElementById('topbarInstallBtn');
+    const installGuideModal = document.getElementById('installGuideModal');
+    const closeInstallGuideBtn = document.getElementById('closeInstallGuideBtn');
+    const installGuideSteps = document.getElementById('installGuideSteps');
+
+    function isStandaloneMode() {
+        return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    }
+
+    function isIosDevice() {
+        return /iphone|ipad|ipod/i.test(window.navigator.userAgent);
+    }
+
+    function updateInstallButtonsVisibility() {
+        const installed = isStandaloneMode();
+        if (installAppBtn) installAppBtn.hidden = installed;
+        if (topbarInstallBtn) topbarInstallBtn.hidden = installed || !deferredInstallPrompt;
+    }
+
+    function openInstallGuideModal() {
+        if (!installGuideModal || !installGuideSteps) return;
+        if (isIosDevice()) {
+            installGuideSteps.innerHTML = `
+                <div class="install-step-item">
+                    <span class="install-step-num">1</span>
+                    <span>Safari ബ്രൗസറിന്റെ താഴെയുള്ള <strong>Share</strong> ബട്ടൺ (<i class="fa-solid fa-arrow-up-from-bracket"></i>) ടാപ്പ് ചെയ്യുക.</span>
+                </div>
+                <div class="install-step-item">
+                    <span class="install-step-num">2</span>
+                    <span><strong>"Add to Home Screen"</strong> തിരഞ്ഞെടുത്ത് <strong>Add</strong> അമർത്തുക.</span>
+                </div>
+            `;
+        } else {
+            installGuideSteps.innerHTML = `
+                <div class="install-step-item">
+                    <span class="install-step-num">1</span>
+                    <span>ബ്രൗസറിന്റെ മുകളിലെ മെനു ബട്ടൺ (<strong>&#8942;</strong>) അല്ലെങ്കിൽ അഡ്രസ് ബാറിലെ <strong>Install</strong> ഐക്കൺ ടാപ്പ് ചെയ്യുക.</span>
+                </div>
+                <div class="install-step-item">
+                    <span class="install-step-num">2</span>
+                    <span><strong>"Install app"</strong> അല്ലെങ്കിൽ <strong>"Add to Home screen"</strong> തിരഞ്ഞെടുക്കുക.</span>
+                </div>
+            `;
+        }
+        installGuideModal.classList.add('open');
+        installGuideModal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('modal-open');
+    }
+
+    function closeInstallGuideModal() {
+        if (!installGuideModal) return;
+        installGuideModal.classList.remove('open');
+        installGuideModal.setAttribute('aria-hidden', 'true');
+        if (!document.getElementById('adminDashboard')?.classList.contains('open')) {
+            document.body.classList.remove('modal-open');
+        }
+    }
+
+    async function handleInstallClick() {
+        if (deferredInstallPrompt) {
+            deferredInstallPrompt.prompt();
+            const choice = await deferredInstallPrompt.userChoice.catch(() => null);
+            if (choice && choice.outcome === 'accepted') {
+                deferredInstallPrompt = null;
+                updateInstallButtonsVisibility();
+            }
+            return;
+        }
+        openInstallGuideModal();
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        updateInstallButtonsVisibility();
+    });
+
+    window.addEventListener('appinstalled', () => {
+        deferredInstallPrompt = null;
+        updateInstallButtonsVisibility();
+        closeInstallGuideModal();
+        showToast('Muhsin Mannani App installed!');
+    });
+
+    installAppBtn?.addEventListener('click', handleInstallClick);
+    topbarInstallBtn?.addEventListener('click', handleInstallClick);
+    closeInstallGuideBtn?.addEventListener('click', closeInstallGuideModal);
+    installGuideModal?.addEventListener('click', (e) => {
+        if (e.target === installGuideModal) closeInstallGuideModal();
+    });
+
+    updateInstallButtonsVisibility();
+
     window.PortfolioApp = {
         apiUrl,
         localFetch,

@@ -260,6 +260,8 @@ const PUBLIC_STATIC_FILES = new Map([
     ['/admin.js', 'admin.js'],
     ['/config.js', 'config.js'],
     ['/projects.json', 'projects.json'],
+    ['/manifest.json', 'manifest.json'],
+    ['/sw.js', 'sw.js'],
     ['/profile.jpg', 'profile.jpg'],
     ['/robots.txt', 'robots.txt'],
     ['/sitemap.xml', 'sitemap.xml']

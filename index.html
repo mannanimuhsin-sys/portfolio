@@ -48,7 +48,13 @@
     }
     </script>
 
-    <link rel="stylesheet" href="style.css?v=20261210-15">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#059669">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Muhsin Mannani">
+    <link rel="apple-touch-icon" href="assets/pwa-icon-192.png">
+    <link rel="stylesheet" href="style.css?v=20261210-16">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -86,9 +92,15 @@
                 </button>
             </nav>
 
-            <div class="app-topbar-status">
-                <span class="live-dot"></span>
-                <span>Available</span>
+            <div class="app-topbar-right">
+                <button type="button" class="topbar-install-btn" id="topbarInstallBtn" title="Install Portfolio App" hidden>
+                    <i class="fa-solid fa-download"></i>
+                    <span>Install App</span>
+                </button>
+                <div class="app-topbar-status">
+                    <span class="live-dot"></span>
+                    <span>Available</span>
+                </div>
             </div>
         </div>
     </header>
@@ -131,6 +143,10 @@
                             <button type="button" class="btn-hero-secondary" data-tab-jump="contact">
                                 <i class="fa-solid fa-paper-plane"></i>
                                 <span>Contact Me</span>
+                            </button>
+                            <button type="button" class="btn-hero-install" id="installAppBtn">
+                                <i class="fa-solid fa-mobile-screen-button"></i>
+                                <span>Install App</span>
                             </button>
                         </div>
                     </div>
@@ -651,22 +667,35 @@
         </div>
     </div>
 
+    <!-- PWA Install Guide Modal (iOS / Manual Browser Fallback) -->
+    <div class="modal-overlay" id="installGuideModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="installGuideTitle">
+        <div class="modal-card install-guide-card">
+            <button type="button" class="modal-close-btn" id="closeInstallGuideBtn" aria-label="Close install instructions">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="install-guide-header">
+                <img src="assets/pwa-icon-192.png" alt="Muhsin Mannani App Icon" class="install-guide-icon">
+                <h3 id="installGuideTitle">Install Muhsin Mannani App</h3>
+                <p>ഫോൺ ഹോം സ്ക്രീനിൽ ഒരു ആപ്പ് പോലെ ഇൻസ്റ്റാൾ ചെയ്യാൻ:</p>
+            </div>
+            <div class="install-guide-steps" id="installGuideSteps"></div>
+        </div>
+    </div>
+
     <!-- Toast Notification Container -->
     <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
     <script>
         (function () {
-            var APP_VERSION = '20261210-15';
+            var APP_VERSION = '20261210-16';
             try {
-                if ('serviceWorker' in navigator) {
-                    navigator.serviceWorker.getRegistrations().then(function (regs) {
-                        regs.forEach(function (reg) { reg.unregister(); });
-                    });
-                }
                 if ('caches' in window) {
                     caches.keys().then(function (keys) {
                         keys.forEach(function (k) { caches.delete(k); });
                     });
+                }
+                if ('serviceWorker' in navigator) {
+                    navigator.serviceWorker.register('./sw.js?v=' + APP_VERSION).catch(function () {});
                 }
                 var prev = localStorage.getItem('portfolio_ui_version');
                 if (prev && prev !== APP_VERSION) {
@@ -680,9 +709,9 @@
             } catch (e) {}
         })();
     </script>
-    <script src="config.js?v=20261210-15"></script>
-    <script src="app.js?v=20261210-15"></script>
-    <script src="admin.js?v=20261210-15"></script>
+    <script src="config.js?v=20261210-16"></script>
+    <script src="app.js?v=20261210-16"></script>
+    <script src="admin.js?v=20261210-16"></script>
 </body>
 
 </html>

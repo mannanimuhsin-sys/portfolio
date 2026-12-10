@@ -180,6 +180,39 @@ body.app-body {
     box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
 }
 
+.app-topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.topbar-install-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(5, 150, 105, 0.28);
+    background: var(--primary);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 3px 10px var(--primary-glow);
+    transition: all 0.2s ease;
+}
+
+.topbar-install-btn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-1px);
+}
+
+.topbar-install-btn[hidden] {
+    display: none;
+}
+
 .app-topbar-status {
     display: inline-flex;
     align-items: center;
@@ -344,6 +377,106 @@ body.app-body {
 
 .btn-hero-secondary:hover {
     background: rgba(255, 255, 255, 0.2);
+}
+
+.btn-hero-install {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    background: rgba(16, 185, 129, 0.16);
+    color: #a7f3d0;
+    border: 1px solid rgba(110, 231, 183, 0.35);
+    backdrop-filter: blur(8px);
+    transition: all 0.2s ease;
+}
+
+.btn-hero-install:hover {
+    background: rgba(16, 185, 129, 0.28);
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+.btn-hero-install[hidden] {
+    display: none;
+}
+
+/* PWA Install Guide Modal */
+.install-guide-card {
+    max-width: 420px;
+    padding: 32px 26px 26px;
+}
+
+.install-guide-card .modal-close-btn {
+    background: #f1f5f9;
+    color: var(--slate-dark);
+    border-color: var(--border-color);
+}
+
+.install-guide-header {
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+.install-guide-icon {
+    width: 68px;
+    height: 68px;
+    border-radius: 18px;
+    object-fit: cover;
+    margin: 0 auto 12px;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.2);
+    border: 2px solid var(--primary-light);
+}
+
+.install-guide-header h3 {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--slate-dark);
+    margin-bottom: 4px;
+}
+
+.install-guide-header p {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+}
+
+.install-guide-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.install-step-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: #f8fafc;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--slate-dark);
+    line-height: 1.5;
+}
+
+.install-step-num {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #ffffff;
+    font-size: 0.76rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
 }
 
 .hero-bg-overlay {
