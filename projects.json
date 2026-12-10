@@ -31,7 +31,7 @@
       "heading": "Digital Madrasa Administration",
       "short_description": "മദ്രസാ വിദ്യാർത്ഥികളുടെ വിവരങ്ങൾ, ഹാജർ, പരീക്ഷാ ഫലങ്ങൾ, അഡ്മിനിസ്ട്രേഷൻ എന്നിവ ഡിജിറ്റലായി കൈകാര്യം ചെയ്യാനുള്ള സമ്പൂർണ വെബ് ആപ്ലിക്കേഷൻ.",
       "full_description": "വിദ്യാർത്ഥികളുടെ പ്രൊഫൈലും രജിസ്ട്രേഷനും\nദൈനംദിന ഹാജർ (Attendance) ട്രാക്കിംഗ്\nപരീക്ഷാ ഫലങ്ങളും മാർക്ക് ലിസ്റ്റും\nക്ലാസ്, ഡിവിഷൻ മാനേജ്മെന്റ്\nമൊബൈലിലും കമ്പ്യൂട്ടറിലും എളുപ്പത്തിൽ ഉപയോഗിക്കാം",
-      "logo_url": "",
+      "logo_url": "assets/madrasa-management-logo.jpg",
       "cover_image": "",
       "category": "Web Application",
       "technologies": [
@@ -48,7 +48,7 @@
       "banner_theme": "emerald",
       "banner_icon": "fa-solid fa-school-flag",
       "created_at": "2026-12-09 16:09:25",
-      "updated_at": "2026-12-09 16:09:25"
+      "updated_at": "2026-12-10 03:57:55"
     },
     {
       "id": 26,
@@ -56,7 +56,7 @@
       "heading": "Smart Book Inventory & Circulation",
       "short_description": "ലൈബ്രറിയിലെ പുസ്തകങ്ങളുടെ സ്റ്റോക്ക്, പുസ്തകം എടുക്കലും തിരികെ നൽകലും, അംഗങ്ങളുടെ രജിസ്ട്രേഷൻ എന്നിവ എളുപ്പത്തിൽ നിയന്ത്രിക്കാനുള്ള ഡിജിറ്റൽ പ്ലാറ്റ്ഫോം.",
       "full_description": "പുസ്തകങ്ങളുടെ കാറ്റലോഗും സ്റ്റോക്ക് നിയന്ത്രണവും\nപുസ്തകം ഇഷ്യൂ & റിട്ടേൺ അപ്രൂവലുകൾ\nഅംഗങ്ങളുടെ രജിസ്ട്രേഷനും പ്രൊഫൈലും\nവേഗത്തിലുള്ള പുസ്തക തിരയൽ (Search & Filters)\nPython Django & Database സുരക്ഷിത ബാക്കെൻഡ്",
-      "logo_url": "",
+      "logo_url": "assets/digital-library-logo.jpg",
       "cover_image": "",
       "category": "Library System",
       "technologies": [
@@ -72,7 +72,7 @@
       "banner_theme": "amber",
       "banner_icon": "fa-solid fa-book-bookmark",
       "created_at": "2026-12-09 16:09:25",
-      "updated_at": "2026-12-09 16:09:25"
+      "updated_at": "2026-12-10 03:57:55"
     },
     {
       "id": 27,

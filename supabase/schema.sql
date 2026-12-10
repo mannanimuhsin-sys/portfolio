@@ -52,7 +52,7 @@ SELECT * FROM (
         'Digital Madrasa Administration',
         'മദ്രസാ വിദ്യാർത്ഥികളുടെ വിവരങ്ങൾ, ഹാജർ, പരീക്ഷാ ഫലങ്ങൾ, അഡ്മിനിസ്ട്രേഷൻ എന്നിവ ഡിജിറ്റലായി കൈകാര്യം ചെയ്യാനുള്ള സമ്പൂർണ വെബ് ആപ്ലിക്കേഷൻ.',
         E'വിദ്യാർത്ഥികളുടെ പ്രൊഫൈലും രജിസ്ട്രേഷനും\nദൈനംദിന ഹാജർ (Attendance) ട്രാക്കിംഗ്\nപരീക്ഷാ ഫലങ്ങളും മാർക്ക് ലിസ്റ്റും\nക്ലാസ്, ഡിവിഷൻ മാനേജ്മെന്റ്\nമൊബൈലിലും കമ്പ്യൂട്ടറിലും എളുപ്പത്തിൽ ഉപയോഗിക്കാം',
-        '', '', 'Web Application',
+        'assets/madrasa-management-logo.jpg', '', 'Web Application',
         '["HTML5","CSS3","JavaScript","Web App"]'::jsonb,
         'https://mannanimuhsin-sys.github.io/madrasa/', '', 'published', TRUE, 2,
         'emerald', 'fa-solid fa-school-flag'
@@ -62,7 +62,7 @@ SELECT * FROM (
         'Smart Book Inventory & Circulation',
         'ലൈബ്രറിയിലെ പുസ്തകങ്ങളുടെ സ്റ്റോക്ക്, പുസ്തകം എടുക്കലും തിരികെ നൽകലും, അംഗങ്ങളുടെ രജിസ്ട്രേഷൻ എന്നിവ എളുപ്പത്തിൽ നിയന്ത്രിക്കാനുള്ള ഡിജിറ്റൽ പ്ലാറ്റ്ഫോം.',
         E'പുസ്തകങ്ങളുടെ കാറ്റലോഗും സ്റ്റോക്ക് നിയന്ത്രണവും\nപുസ്തകം ഇഷ്യൂ & റിട്ടേൺ അപ്രൂവലുകൾ\nഅംഗങ്ങളുടെ രജിസ്ട്രേഷനും പ്രൊഫൈലും\nവേഗത്തിലുള്ള പുസ്തക തിരയൽ (Search & Filters)\nPython Django & Database സുരക്ഷിത ബാക്കെൻഡ്',
-        '', '', 'Library System',
+        'assets/digital-library-logo.jpg', '', 'Library System',
         '["Python","Django","SQLite/PostgreSQL"]'::jsonb,
         '', '', 'published', TRUE, 3,
         'amber', 'fa-solid fa-book-bookmark'
@@ -142,6 +142,16 @@ UPDATE public.portfolio_projects
 SET logo_url = 'assets/festiva-icon.jpg',
     updated_at = NOW()
 WHERE name = 'FESTIVA' AND (logo_url IS NULL OR logo_url = '');
+
+UPDATE public.portfolio_projects
+SET logo_url = 'assets/madrasa-management-logo.jpg',
+    updated_at = NOW()
+WHERE name = 'Madrasa Management System' AND (logo_url IS NULL OR logo_url = '');
+
+UPDATE public.portfolio_projects
+SET logo_url = 'assets/digital-library-logo.jpg',
+    updated_at = NOW()
+WHERE name = 'Digital Library Management System' AND (logo_url IS NULL OR logo_url = '');
 
 -- Ensure Official Website of Muhammad Sa’adi Valanchery exists if table was already seeded
 INSERT INTO public.portfolio_projects (

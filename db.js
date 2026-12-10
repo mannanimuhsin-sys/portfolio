@@ -141,7 +141,7 @@ function seedInitialProjectsIfEmpty() {
                 'ക്ലാസ്, ഡിവിഷൻ മാനേജ്മെന്റ്',
                 'മൊബൈലിലും കമ്പ്യൂട്ടറിലും എളുപ്പത്തിൽ ഉപയോഗിക്കാം'
             ].join('\n'),
-            logo_url: '',
+            logo_url: 'assets/madrasa-management-logo.jpg',
             cover_image: '',
             category: 'Web Application',
             technologies: ['HTML5', 'CSS3', 'JavaScript', 'Web App'],
@@ -164,7 +164,7 @@ function seedInitialProjectsIfEmpty() {
                 'വേഗത്തിലുള്ള പുസ്തക തിരയൽ (Search & Filters)',
                 'Python Django & Database സുരക്ഷിത ബാക്കെൻഡ്'
             ].join('\n'),
-            logo_url: '',
+            logo_url: 'assets/digital-library-logo.jpg',
             cover_image: '',
             category: 'Library System',
             technologies: ['Python', 'Django', 'SQLite/PostgreSQL'],
